@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Төвлөрөл — 10 хичээлийн цуврал</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: #e8f4ff;
+  font-family: 'Nunito', sans-serif;
+  display: flex; justify-content: center;
+  padding: 40px 16px;
+}
+.poster { width: 680px; }
+
+.header {
+  background: linear-gradient(145deg, #0c1445, #1e3a8a, #1d4ed8);
+  border-radius: 28px 28px 0 0;
+  padding: 40px 44px 36px;
+  position: relative; overflow: hidden;
+}
+.glow1 { position:absolute; top:-60px; right:-60px; width:280px; height:280px; background:radial-gradient(circle,rgba(96,165,250,0.25) 0%,transparent 70%); border-radius:50%; }
+.glow2 { position:absolute; bottom:-80px; left:-40px; width:220px; height:220px; background:radial-gradient(circle,rgba(167,139,250,0.15) 0%,transparent 70%); border-radius:50%; }
+.header-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; position:relative; z-index:1; }
+.brand { display:flex; align-items:center; gap:10px; }
+.brand-icon { width:40px; height:40px; background:linear-gradient(135deg,#2563eb,#60A5FA); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.brand-name { font-family:'Baloo 2',cursive; font-size:15px; font-weight:700; color:rgba(255,255,255,0.6); }
+.brand-name span { color:#93C5FD; }
+.lesson-count { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:6px 16px; font-size:12px; font-weight:800; color:#93C5FD; text-transform:uppercase; letter-spacing:1.5px; }
+.header-title { position:relative; z-index:1; }
+.header-title h1 { font-family:'Baloo 2',cursive; font-size:46px; font-weight:800; color:#fff; line-height:1.1; margin-bottom:6px; }
+.header-title h1 span { background:linear-gradient(90deg,#93C5FD,#C084FC); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.subtitle { font-size:15px; font-weight:600; color:rgba(255,255,255,0.6); margin-bottom:20px; }
+.header-pills { display:flex; gap:8px; flex-wrap:wrap; }
+.pill { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding:5px 14px; font-size:12px; font-weight:700; color:rgba(255,255,255,0.75); }
+.pill.blue { background:rgba(147,197,253,0.15); border-color:rgba(147,197,253,0.3); color:#93C5FD; }
+
+/* FLOW STATE */
+.flow-strip {
+  background:#0a0f2e;
+  padding:18px 44px;
+  display:flex; gap:0; align-items:stretch;
+}
+.flow-item { flex:1; text-align:center; padding:0 12px; border-right:1px solid rgba(255,255,255,0.06); }
+.flow-item:last-child { border-right:none; }
+.flow-icon { font-size:22px; margin-bottom:5px; }
+.flow-name { font-size:11px; font-weight:800; color:#93C5FD; margin-bottom:2px; }
+.flow-desc { font-size:10px; color:rgba(255,255,255,0.35); line-height:1.4; }
+
+/* STATS */
+.intro-strip { background:#fff; padding:22px 44px; border-bottom:2px solid #e0eeff; display:flex; gap:32px; }
+.stat { text-align:center; flex:1; }
+.stat .num { font-family:'Baloo 2',cursive; font-size:32px; font-weight:800; color:#1d4ed8; line-height:1; }
+.stat .lbl { font-size:12px; font-weight:700; color:#aaa; text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+.stat-divider { width:1px; background:#f0f0f0; flex-shrink:0; }
+
+/* FLOW BOX */
+.flow-box {
+  background:linear-gradient(135deg,#eff6ff,#fff);
+  border-bottom:2px solid #e0eeff;
+  padding:20px 44px;
+  display:flex; gap:16px; align-items:center;
+}
+.flow-box .fb-icon { font-size:34px; flex-shrink:0; }
+.fb-text .fb-tag { font-size:10px; font-weight:800; color:#1d4ed8; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px; }
+.fb-text p { font-size:13px; color:#555; line-height:1.6; }
+.fb-text strong { color:#1d4ed8; }
+
+/* LESSONS */
+.lessons { background:#fff; padding:28px 32px; }
+.lessons-header { font-size:11px; font-weight:800; color:#1d4ed8; text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+.lessons-header::after { content:''; flex:1; height:1px; background:#e0eeff; }
+
+.lesson-card { display:flex; border-radius:18px; overflow:hidden; margin-bottom:12px; box-shadow:0 2px 12px rgba(0,0,0,0.05); border:1.5px solid #e0eeff; transition:transform 0.2s,box-shadow 0.2s; }
+.lesson-card:hover { transform:translateX(5px); box-shadow:0 6px 24px rgba(29,78,216,0.12); }
+.lesson-card:last-child { margin-bottom:0; }
+
+.lesson-num-block { width:64px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 8px; flex-shrink:0; }
+.lesson-num-block .num { font-family:'Baloo 2',cursive; font-size:22px; font-weight:800; color:#fff; line-height:1; }
+.lesson-num-block .week { font-size:9px; font-weight:700; color:rgba(255,255,255,0.65); text-transform:uppercase; letter-spacing:0.5px; margin-top:2px; }
+
+.lesson-body { flex:1; padding:14px 18px; background:#fff; display:flex; gap:14px; align-items:center; }
+.lesson-icon { font-size:28px; flex-shrink:0; width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; }
+.lesson-info { flex:1; }
+.lesson-info h3 { font-size:15px; font-weight:800; color:#1a1a2e; margin-bottom:3px; line-height:1.3; }
+.lesson-info p { font-size:12px; color:#999; line-height:1.5; }
+.lesson-tags { display:flex; gap:5px; margin-top:6px; flex-wrap:wrap; }
+.tag { font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; text-transform:uppercase; letter-spacing:0.5px; }
+.lesson-right { display:flex; flex-direction:column; align-items:flex-end; justify-content:center; padding-right:16px; gap:6px; flex-shrink:0; }
+.lesson-activity { font-size:10px; font-weight:700; color:#ccc; text-transform:uppercase; letter-spacing:0.5px; white-space:nowrap; }
+.activity-icon { font-size:16px; }
+
+.l1 .lesson-num-block { background:linear-gradient(160deg,#1d4ed8,#60A5FA); }
+.l1 .lesson-icon { background:#eff6ff; } .l1 .tag { background:#eff6ff; color:#1d4ed8; }
+.l2 .lesson-num-block { background:linear-gradient(160deg,#7c3aed,#C084FC); }
+.l2 .lesson-icon { background:#faf5ff; } .l2 .tag { background:#faf5ff; color:#7c3aed; }
+.l3 .lesson-num-block { background:linear-gradient(160deg,#0891b2,#67E8F9); }
+.l3 .lesson-icon { background:#ecfeff; } .l3 .tag { background:#ecfeff; color:#0891b2; }
+.l4 .lesson-num-block { background:linear-gradient(160deg,#059669,#34D399); }
+.l4 .lesson-icon { background:#ecfdf5; } .l4 .tag { background:#ecfdf5; color:#059669; }
+.l5 .lesson-num-block { background:linear-gradient(160deg,#d97706,#FBBF24); }
+.l5 .lesson-icon { background:#fefce8; } .l5 .tag { background:#fefce8; color:#d97706; }
+.l6 .lesson-num-block { background:linear-gradient(160deg,#dc2626,#F87171); }
+.l6 .lesson-icon { background:#fff5f5; } .l6 .tag { background:#fff5f5; color:#dc2626; }
+.l7 .lesson-num-block { background:linear-gradient(160deg,#0f766e,#2DD4BF); }
+.l7 .lesson-icon { background:#f0fdfa; } .l7 .tag { background:#f0fdfa; color:#0f766e; }
+.l8 .lesson-num-block { background:linear-gradient(160deg,#be185d,#F472B6); }
+.l8 .lesson-icon { background:#fff0f7; } .l8 .tag { background:#fff0f7; color:#be185d; }
+.l9 .lesson-num-block { background:linear-gradient(160deg,#b45309,#FBBF24); }
+.l9 .lesson-icon { background:#fefce8; } .l9 .tag { background:#fefce8; color:#b45309; }
+.l10 .lesson-num-block { background:linear-gradient(160deg,#0c1445,#1d4ed8); }
+.l10 .lesson-icon { background:#eff6ff; } .l10 .tag { background:#eff6ff; color:#0c1445; }
+
+/* POMODORO */
+.pomo-section {
+  background:#0a0f2e;
+  padding:22px 44px;
+  display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:12px;
+}
+.pomo-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px 10px; text-align:center; }
+.pomo-card .p-icon { font-size:24px; margin-bottom:6px; }
+.pomo-card .p-name { font-size:12px; font-weight:800; color:#93C5FD; margin-bottom:3px; }
+.pomo-card .p-desc { font-size:10px; color:rgba(255,255,255,0.4); line-height:1.4; }
+
+/* OUTCOMES */
+.outcome { background:linear-gradient(135deg,#0c1445,#1e3a8a); padding:28px 44px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+.outcome-item { text-align:center; }
+.outcome-item .o-icon { font-size:30px; margin-bottom:8px; }
+.outcome-item .o-title { font-size:13px; font-weight:800; color:#fff; margin-bottom:4px; }
+.outcome-item .o-desc { font-size:11px; color:rgba(255,255,255,0.45); line-height:1.5; }
+
+.footer { background:#060918; border-radius:0 0 28px 28px; padding:18px 44px; display:flex; align-items:center; justify-content:space-between; }
+.footer-brand { font-family:'Baloo 2',cursive; font-size:15px; font-weight:700; color:rgba(255,255,255,0.35); }
+.footer-brand span { color:#93C5FD; }
+.footer-info { font-size:11px; color:rgba(255,255,255,0.25); }
+.footer-cta { background:linear-gradient(135deg,#1d4ed8,#60A5FA); color:#fff; font-size:11px; font-weight:800; padding:8px 18px; border-radius:20px; text-transform:uppercase; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="header">
+    <div class="glow1"></div>
+    <div class="glow2"></div>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">🎯</div>
+        <div class="brand-name">DREAM DISCOVERY <span>ACADEMY</span></div>
+      </div>
+      <div class="lesson-count">✦ 10 хичээл</div>
+    </div>
+    <div class="header-title">
+      <h1>ТӨВЛӨРӨЛ &<br><span>АНХААРАЛ</span></h1>
+      <div class="subtitle">Тархиа чиглүүлэх · Flow state олох · Гүнзгий суралцах</div>
+      <div class="header-pills">
+        <div class="pill blue">10–13 нас</div>
+        <div class="pill">🧠 Neuroscience</div>
+        <div class="pill">🌊 Flow State</div>
+        <div class="pill">⏱️ Pomodoro</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOW SCIENCE -->
+  <div class="flow-strip">
+    <div class="flow-item">
+      <div class="flow-icon">⚡</div>
+      <div class="flow-name">Норэпинефрин</div>
+      <div class="flow-desc">Анхаарлыг нэг цэгт төвлөрүүлнэ</div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-icon">🔥</div>
+      <div class="flow-name">Дофамин</div>
+      <div class="flow-desc">Сонирхол, урам өгнө</div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-icon">🌊</div>
+      <div class="flow-name">Flow State</div>
+      <div class="flow-desc">Тархи "дүрэлзэх" байдал</div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-icon">📵</div>
+      <div class="flow-name">Дистракц</div>
+      <div class="flow-desc">23 мин алддаг — шинжлэх ухааны баримт</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="intro-strip">
+    <div class="stat"><div class="num">10</div><div class="lbl">Хичээл</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="num">23</div><div class="lbl">Мин алддаг</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="num">Flow</div><div class="lbl">Төлөв</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="num">∞</div><div class="lbl">Чадвар</div></div>
+  </div>
+
+  <!-- FLOW BOX -->
+  <div class="flow-box">
+    <div class="fb-icon">🔬</div>
+    <div class="fb-text">
+      <div class="fb-tag">Шинжлэх ухааны баримт</div>
+      <p>UC Irvine-ийн судалгаагаар анхаарал тасрахад <strong>дундажаар 23 минут 15 секунд</strong> алддаг. Утас нэг удаа харахад тархи дахин төвлөрөхөд <strong>хагас цаг</strong> хэрэгтэй болдог. Төвлөрлийг <strong>дадал болгох</strong> нь амьдралын хамгийн чухал чадваруудын нэг.</p>
+    </div>
+  </div>
+
+  <!-- LESSONS -->
+  <div class="lessons">
+    <div class="lessons-header">Хичээлийн цуврал</div>
+
+    <div class="lesson-card l1">
+      <div class="lesson-num-block"><div class="num">01</div><div class="week">1-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🧠</div>
+        <div class="lesson-info">
+          <h3>Анхаарал гэж юу вэ?</h3>
+          <p>Тархи яаж анхаарал хандуулдаг вэ? Норэпинефрин, дофаминын үүрэг. Төвлөрөл яагаад хэцүү болдог вэ?</p>
+          <div class="lesson-tags"><span class="tag">Үндэс</span><span class="tag">Тархи</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🎯</div><div class="lesson-activity">Анхаарлын тест</div></div>
+    </div>
+
+    <div class="lesson-card l2">
+      <div class="lesson-num-block"><div class="num">02</div><div class="week">2-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">📵</div>
+        <div class="lesson-info">
+          <h3>Дистракцийн шинжлэх ухаан</h3>
+          <p>Утас, чимээ, бодол яаж анхаарлыг "хулгайлдаг" вэ? 23 минутын онол. Тархи яагаад шинэ зүйлд татагддаг вэ?</p>
+          <div class="lesson-tags"><span class="tag">Дистракц</span><span class="tag">Утас</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">📊</div><div class="lesson-activity">Хяналтын дасгал</div></div>
+    </div>
+
+    <div class="lesson-card l3">
+      <div class="lesson-num-block"><div class="num">03</div><div class="week">3-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🌊</div>
+        <div class="lesson-info">
+          <h3>Flow State — Тархи "дүрэлзэх" үе</h3>
+          <p>Flow state гэж юу вэ? Яаж орох вэ? Хэт хялбар → уйдна. Хэт хэцүү → стресс. Яг зааг дээр → Flow!</p>
+          <div class="lesson-tags"><span class="tag">Flow</span><span class="tag">Тэнцвэр</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">✍️</div><div class="lesson-activity">Flow дасгал</div></div>
+    </div>
+
+    <div class="lesson-card l4">
+      <div class="lesson-num-block"><div class="num">04</div><div class="week">4-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🧘</div>
+        <div class="lesson-info">
+          <h3>Бясалгал — Анхаарлын булчин</h3>
+          <p>5 минутын бясалгал яаж prefrontal cortex-ийг бэхжүүлдэг вэ? Амьсгалыг дагах дасгал.</p>
+          <div class="lesson-tags"><span class="tag">Бясалгал</span><span class="tag">Prefrontal</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🧘</div><div class="lesson-activity">Бясалгал</div></div>
+    </div>
+
+    <div class="lesson-card l5">
+      <div class="lesson-num-block"><div class="num">05</div><div class="week">5-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">⏱️</div>
+        <div class="lesson-info">
+          <h3>Pomodoro арга — 25 минутын хүч</h3>
+          <p>25 минут төвлөрч, 5 минут амрах. Яагаад тархинд хамгийн тохирсон дэглэм вэ? Өөрийн Pomodoro бүтээ.</p>
+          <div class="lesson-tags"><span class="tag">Pomodoro</span><span class="tag">Дэглэм</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">⏰</div><div class="lesson-activity">Цагийн дасгал</div></div>
+    </div>
+
+    <div class="lesson-card l6">
+      <div class="lesson-num-block"><div class="num">06</div><div class="week">6-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🌿</div>
+        <div class="lesson-info">
+          <h3>Байгаль ба тархи — Nature Effect</h3>
+          <p>Ногоон байгаль харсны дараа анхаарал 20% сайжирдаг. Байгаль яаж кортизолыг бууруулдаг вэ?</p>
+          <div class="lesson-tags"><span class="tag">Байгаль</span><span class="tag">Кортизол</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🚶</div><div class="lesson-activity">Гадаа дасгал</div></div>
+    </div>
+
+    <div class="lesson-card l7">
+      <div class="lesson-num-block"><div class="num">07</div><div class="week">7-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🎵</div>
+        <div class="lesson-info">
+          <h3>Дуу хөгжим ба төвлөрөл</h3>
+          <p>Ямар дуу тархийг идэвхжүүлдэг вэ? Ямар дуу саад болдог вэ? Alpha wave, binaural beats гэж юу вэ?</p>
+          <div class="lesson-tags"><span class="tag">Дуу</span><span class="tag">Alpha wave</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🎧</div><div class="lesson-activity">Сонсох дасгал</div></div>
+    </div>
+
+    <div class="lesson-card l8">
+      <div class="lesson-num-block"><div class="num">08</div><div class="week">8-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">😴</div>
+        <div class="lesson-info">
+          <h3>Нойр — Анхаарлын эх сурвалж</h3>
+          <p>Нойр дутахад анхаарал 40% буурдаг. REM нойр яаж суралцсан зүйлийг бэхжүүлдэг вэ?</p>
+          <div class="lesson-tags"><span class="tag">Нойр</span><span class="tag">REM</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">📋</div><div class="lesson-activity">Нойрны дасгал</div></div>
+    </div>
+
+    <div class="lesson-card l9">
+      <div class="lesson-num-block"><div class="num">09</div><div class="week">9-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🏃</div>
+        <div class="lesson-info">
+          <h3>Биеийн дасгал ба тархи</h3>
+          <p>10 минут гүйхэд BDNF (тархины бордоо) ялгарч анхаарал 2-3 цаг сайжирдаг. Яаж ашиглах вэ?</p>
+          <div class="lesson-tags"><span class="tag">BDNF</span><span class="tag">Дасгал</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🏃</div><div class="lesson-activity">Хөдөлгөөн дасгал</div></div>
+    </div>
+
+    <div class="lesson-card l10">
+      <div class="lesson-num-block"><div class="num">10</div><div class="week">10-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🎯</div>
+        <div class="lesson-info">
+          <h3>Миний Төвлөрлийн Систем</h3>
+          <p>10 хичээлийн замналаа нэгтгэж, өөрийн гэсэн төвлөрлийн систем, орчин, дэглэм бүтээнэ.</p>
+          <div class="lesson-tags"><span class="tag">Дүгнэлт</span><span class="tag">Систем</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🏅</div><div class="lesson-activity">Баярын арга хэмжээ</div></div>
+    </div>
+
+  </div>
+
+  <!-- POMODORO VISUAL -->
+  <div class="pomo-section">
+    <div class="pomo-card">
+      <div class="p-icon">🎯</div>
+      <div class="p-name">25 минут</div>
+      <div class="p-desc">Гүнзгий төвлөрлийн цаг — утас байхгүй</div>
+    </div>
+    <div class="pomo-card">
+      <div class="p-icon">☕</div>
+      <div class="p-name">5 минут</div>
+      <div class="p-desc">Тархи амрах цаг — хэрэгтэй!</div>
+    </div>
+    <div class="pomo-card">
+      <div class="p-icon">🔄</div>
+      <div class="p-name">× 4 давтах</div>
+      <div class="p-desc">4 Pomodoro = 2 цагийн гүнзгий ажил</div>
+    </div>
+    <div class="pomo-card">
+      <div class="p-icon">🌿</div>
+      <div class="p-name">30 мин амрах</div>
+      <div class="p-desc">Том амралт — тархийг дахин цэнэглэх</div>
+    </div>
+  </div>
+
+  <!-- OUTCOMES -->
+  <div class="outcome">
+    <div class="outcome-item">
+      <div class="o-icon">🎯</div>
+      <div class="o-title">Гүнзгий төвлөрөх</div>
+      <div class="o-desc">Flow state-д орж гүнзгий суралцах чадвар</div>
+    </div>
+    <div class="outcome-item">
+      <div class="o-icon">📵</div>
+      <div class="o-title">Дистракц удирдах</div>
+      <div class="o-desc">Утас, чимээнээс хамааралгүй ажиллах</div>
+    </div>
+    <div class="outcome-item">
+      <div class="o-icon">⚡</div>
+      <div class="o-title">Эрч хүч хадгалах</div>
+      <div class="o-desc">Нойр, дасгал, байгалиар тархиа тэжээх</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">DREAM DISCOVERY <span>ACADEMY</span></div>
+    <div class="footer-info">Баруун 4 зам · Жэм палас · 7 давхар</div>
+    <div class="footer-cta">Элсэх ↗</div>
+  </div>
+
+</div>
+</body>
+</html>

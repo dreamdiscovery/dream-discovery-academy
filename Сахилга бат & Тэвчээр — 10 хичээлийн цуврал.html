@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сахилга бат & Тэвчээр — 10 хичээлийн цуврал</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: #fff8f0;
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+.poster { width: 680px; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(145deg, #431407, #7c2d12, #9a3412);
+  border-radius: 28px 28px 0 0;
+  padding: 40px 44px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.header-glow {
+  position: absolute; top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(251,146,60,0.25) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.header-glow2 {
+  position: absolute; bottom: -80px; left: -40px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(253,224,71,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.header-top {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px; position: relative; z-index: 1;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #ea580c, #FCD34D);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.brand-name { font-family: 'Baloo 2', cursive; font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.6); }
+.brand-name span { color: #FCD34D; }
+.lesson-count {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px; padding: 6px 16px;
+  font-size: 12px; font-weight: 800; color: #FCD34D;
+  text-transform: uppercase; letter-spacing: 1.5px;
+}
+.header-title { position: relative; z-index: 1; }
+.header-title h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 42px; font-weight: 800; color: #fff;
+  line-height: 1.1; margin-bottom: 6px;
+}
+.header-title h1 span {
+  background: linear-gradient(90deg, #FCD34D, #FB923C);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.header-title .subtitle { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+.header-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px; padding: 5px 14px;
+  font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.75);
+}
+.pill.gold { background: rgba(252,211,77,0.15); border-color: rgba(252,211,77,0.3); color: #FCD34D; }
+
+/* SCIENCE STRIP */
+.science-strip {
+  background: #1a0a00;
+  padding: 20px 44px;
+  display: flex; gap: 0; align-items: stretch;
+}
+.sci-item {
+  flex: 1; text-align: center; padding: 0 16px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.sci-item:last-child { border-right: none; }
+.sci-icon { font-size: 24px; margin-bottom: 6px; }
+.sci-name { font-size: 12px; font-weight: 800; color: #FCD34D; margin-bottom: 3px; }
+.sci-desc { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.4; }
+
+/* STATS */
+.intro-strip {
+  background: #fff;
+  padding: 22px 44px;
+  border-bottom: 2px solid #fff0e0;
+  display: flex; gap: 32px;
+}
+.stat { text-align: center; flex: 1; }
+.stat .num { font-family: 'Baloo 2', cursive; font-size: 32px; font-weight: 800; color: #ea580c; line-height: 1; }
+.stat .lbl { font-size: 12px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+.stat-divider { width: 1px; background: #f0f0f0; flex-shrink: 0; }
+
+/* MARSHMALLOW */
+.marshmallow-box {
+  background: linear-gradient(135deg, #fff8f0, #fff);
+  border-bottom: 2px solid #fff0e0;
+  padding: 22px 44px;
+  display: flex; gap: 16px; align-items: center;
+}
+.mm-icon { font-size: 36px; flex-shrink: 0; }
+.mm-text { flex: 1; }
+.mm-text .mm-tag { font-size: 10px; font-weight: 800; color: #ea580c; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+.mm-text p { font-size: 13px; color: #555; line-height: 1.6; }
+.mm-text strong { color: #ea580c; }
+
+/* LESSONS */
+.lessons { background: #fff; padding: 28px 32px; }
+.lessons-header {
+  font-size: 11px; font-weight: 800; color: #ea580c;
+  text-transform: uppercase; letter-spacing: 2px;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.lessons-header::after { content:''; flex:1; height:1px; background:#fff0e0; }
+
+.lesson-card {
+  display: flex; border-radius: 18px; overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  border: 1.5px solid #fff0e0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.lesson-card:hover { transform: translateX(5px); box-shadow: 0 6px 24px rgba(234,88,12,0.12); }
+.lesson-card:last-child { margin-bottom: 0; }
+
+.lesson-num-block {
+  width: 64px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 16px 8px; flex-shrink: 0;
+}
+.lesson-num-block .num { font-family: 'Baloo 2', cursive; font-size: 22px; font-weight: 800; color: #fff; line-height: 1; }
+.lesson-num-block .week { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+.lesson-body {
+  flex: 1; padding: 14px 18px; background: #fff;
+  display: flex; gap: 14px; align-items: center;
+}
+.lesson-icon {
+  font-size: 28px; flex-shrink: 0;
+  width: 48px; height: 48px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.lesson-info { flex: 1; }
+.lesson-info h3 { font-size: 15px; font-weight: 800; color: #1a1a2e; margin-bottom: 3px; line-height: 1.3; }
+.lesson-info p { font-size: 12px; color: #999; line-height: 1.5; }
+.lesson-tags { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.lesson-right { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding-right: 16px; gap: 6px; flex-shrink: 0; }
+.lesson-activity { font-size: 10px; font-weight: 700; color: #ccc; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+.activity-icon { font-size: 16px; }
+
+/* Colors per lesson */
+.l1 .lesson-num-block { background: linear-gradient(160deg, #b45309, #FBBF24); }
+.l1 .lesson-icon { background: #fefce8; } .l1 .tag { background: #fefce8; color: #b45309; }
+.l2 .lesson-num-block { background: linear-gradient(160deg, #c2410c, #FB923C); }
+.l2 .lesson-icon { background: #fff7ed; } .l2 .tag { background: #fff7ed; color: #c2410c; }
+.l3 .lesson-num-block { background: linear-gradient(160deg, #7c3aed, #A78BFA); }
+.l3 .lesson-icon { background: #faf5ff; } .l3 .tag { background: #faf5ff; color: #7c3aed; }
+.l4 .lesson-num-block { background: linear-gradient(160deg, #0891b2, #67E8F9); }
+.l4 .lesson-icon { background: #ecfeff; } .l4 .tag { background: #ecfeff; color: #0891b2; }
+.l5 .lesson-num-block { background: linear-gradient(160deg, #059669, #34D399); }
+.l5 .lesson-icon { background: #ecfdf5; } .l5 .tag { background: #ecfdf5; color: #059669; }
+.l6 .lesson-num-block { background: linear-gradient(160deg, #dc2626, #F87171); }
+.l6 .lesson-icon { background: #fff5f5; } .l6 .tag { background: #fff5f5; color: #dc2626; }
+.l7 .lesson-num-block { background: linear-gradient(160deg, #d97706, #FCD34D); }
+.l7 .lesson-icon { background: #fffbeb; } .l7 .tag { background: #fffbeb; color: #d97706; }
+.l8 .lesson-num-block { background: linear-gradient(160deg, #0f766e, #2DD4BF); }
+.l8 .lesson-icon { background: #f0fdfa; } .l8 .tag { background: #f0fdfa; color: #0f766e; }
+.l9 .lesson-num-block { background: linear-gradient(160deg, #1d4ed8, #60A5FA); }
+.l9 .lesson-icon { background: #eff6ff; } .l9 .tag { background: #eff6ff; color: #1d4ed8; }
+.l10 .lesson-num-block { background: linear-gradient(160deg, #7c2d12, #FB923C); }
+.l10 .lesson-icon { background: #fff7ed; } .l10 .tag { background: #fff7ed; color: #7c2d12; }
+
+/* BRAIN MODEL */
+.brain-section {
+  background: #1a0a00;
+  padding: 24px 44px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+}
+.brain-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 14px 12px; text-align: center;
+}
+.brain-card .b-icon { font-size: 26px; margin-bottom: 6px; }
+.brain-card .b-name { font-size: 12px; font-weight: 800; color: #FCD34D; margin-bottom: 4px; }
+.brain-card .b-desc { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.4; }
+
+/* OUTCOMES */
+.outcome {
+  background: linear-gradient(135deg, #431407, #7c2d12);
+  padding: 28px 44px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+}
+.outcome-item { text-align: center; }
+.outcome-item .o-icon { font-size: 30px; margin-bottom: 8px; }
+.outcome-item .o-title { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.outcome-item .o-desc { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+/* FOOTER */
+.footer {
+  background: #0f0500;
+  border-radius: 0 0 28px 28px;
+  padding: 18px 44px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-brand { font-family: 'Baloo 2', cursive; font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.35); }
+.footer-brand span { color: #FCD34D; }
+.footer-info { font-size: 11px; color: rgba(255,255,255,0.25); }
+.footer-cta {
+  background: linear-gradient(135deg, #ea580c, #FCD34D);
+  color: #fff; font-size: 11px; font-weight: 800;
+  padding: 8px 18px; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-glow"></div>
+    <div class="header-glow2"></div>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">💪</div>
+        <div class="brand-name">DREAM DISCOVERY <span>ACADEMY</span></div>
+      </div>
+      <div class="lesson-count">✦ 10 хичээл</div>
+    </div>
+    <div class="header-title">
+      <h1>САХИЛГА БАТ &<br><span>ТЭВЧЭЭР</span></h1>
+      <div class="subtitle">Тархиа сургах · Зорилгодоо хүрэх · Өөрийгөө ялах</div>
+      <div class="header-pills">
+        <div class="pill gold">10–13 нас</div>
+        <div class="pill">🧠 Neuroscience</div>
+        <div class="pill">💪 Prefrontal Cortex</div>
+        <div class="pill">🎯 Дадал бүтээх</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCIENCE STRIP -->
+  <div class="science-strip">
+    <div class="sci-item">
+      <div class="sci-icon">🧠</div>
+      <div class="sci-name">Prefrontal Cortex</div>
+      <div class="sci-desc">Шийдвэр гаргах, тэвчих тархины хэсэг</div>
+    </div>
+    <div class="sci-item">
+      <div class="sci-icon">⚡</div>
+      <div class="sci-name">Дофамин</div>
+      <div class="sci-desc">Шагналын гормон — зорилго биелэхэд ялгарна</div>
+    </div>
+    <div class="sci-item">
+      <div class="sci-icon">🌊</div>
+      <div class="sci-name">Кортизол</div>
+      <div class="sci-desc">Стрессийн гормон — тэвчихэд саад болно</div>
+    </div>
+    <div class="sci-item">
+      <div class="sci-icon">🔥</div>
+      <div class="sci-name">Willpower</div>
+      <div class="sci-desc">Булчин шиг сургаж болдог чадвар</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="intro-strip">
+    <div class="stat"><div class="num">10</div><div class="lbl">Хичээл</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="num">21</div><div class="lbl">Өдрийн дадал</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Тархины чадвар</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="num">∞</div><div class="lbl">Ирээдүй</div></div>
+  </div>
+
+  <!-- MARSHMALLOW -->
+  <div class="marshmallow-box">
+    <div class="mm-icon">🍭</div>
+    <div class="mm-text">
+      <div class="mm-tag">Шинжлэх ухааны баримт — Marshmallow туршилт</div>
+      <p>Стэнфордын судалгаагаар <strong>15 минут хүлээж чадсан хүүхдүүд</strong> 20 жилийн дараа сургууль, ажил, харилцаанд <strong>илүү амжилттай</strong> байсан. Тэвчээр бол ирээдүйн хамгийн том хөрөнгө оруулалт.</p>
+    </div>
+  </div>
+
+  <!-- LESSONS -->
+  <div class="lessons">
+    <div class="lessons-header">Хичээлийн цуврал</div>
+
+    <div class="lesson-card l1">
+      <div class="lesson-num-block"><div class="num">01</div><div class="week">1-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🧠</div>
+        <div class="lesson-info">
+          <h3>Тархи яаж ажилладаг вэ?</h3>
+          <p>Prefrontal cortex vs Амигдала — хоёр тархины тэмцэл. Сахилга бат хаанаас ирдэг вэ?</p>
+          <div class="lesson-tags"><span class="tag">Neuroscience</span><span class="tag">Үндэс</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🎯</div><div class="lesson-activity">Тархины зураг</div></div>
+    </div>
+
+    <div class="lesson-card l2">
+      <div class="lesson-num-block"><div class="num">02</div><div class="week">2-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🍭</div>
+        <div class="lesson-info">
+          <h3>Зефирийн сорилго — Одоо уу? Хожим уу?</h3>
+          <p>Дофамин, шагналын систем яаж ажилладаг вэ? Хойшлуулах чадвар яаж тархинд бүтдэг вэ?</p>
+          <div class="lesson-tags"><span class="tag">Дофамин</span><span class="tag">Хойшлуулах</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🎮</div><div class="lesson-activity">Тоглоом дасгал</div></div>
+    </div>
+
+    <div class="lesson-card l3">
+      <div class="lesson-num-block"><div class="num">03</div><div class="week">3-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">💪</div>
+        <div class="lesson-info">
+          <h3>Willpower — Булчин шиг сургагддаг</h3>
+          <p>Хүсэл зориг дуусдаг уу? Ego depletion гэж юу вэ? Яаж нөхөх вэ?</p>
+          <div class="lesson-tags"><span class="tag">Willpower</span><span class="tag">Энерги</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">✍️</div><div class="lesson-activity">Дасгал ажил</div></div>
+    </div>
+
+    <div class="lesson-card l4">
+      <div class="lesson-num-block"><div class="num">04</div><div class="week">4-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🌊</div>
+        <div class="lesson-info">
+          <h3>Уруу таталтыг удирдах</h3>
+          <p>Кортизол өндөр үед тэвчихэд яагаад хэцүү болдог вэ? Амьсгалын дасгал яаж тусалдаг вэ?</p>
+          <div class="lesson-tags"><span class="tag">Кортизол</span><span class="tag">Тэвчих</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🧘</div><div class="lesson-activity">Бясалгал</div></div>
+    </div>
+
+    <div class="lesson-card l5">
+      <div class="lesson-num-block"><div class="num">05</div><div class="week">5-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🎯</div>
+        <div class="lesson-info">
+          <h3>Жижиг зорилго — Том ялалт</h3>
+          <p>Том зорилгыг жижиг алхам болгох нь яагаад дофаминыг тогтмол байлгадаг вэ?</p>
+          <div class="lesson-tags"><span class="tag">Зорилго</span><span class="tag">Дофамин</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">📋</div><div class="lesson-activity">Зорилгын зураг</div></div>
+    </div>
+
+    <div class="lesson-card l6">
+      <div class="lesson-num-block"><div class="num">06</div><div class="week">6-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🔄</div>
+        <div class="lesson-info">
+          <h3>Дадал яаж бүтдэг вэ?</h3>
+          <p>Дадлын гогцоо: Дохио → Дадал → Шагнал. 21 хоногт шинэ нейроны зам тавих.</p>
+          <div class="lesson-tags"><span class="tag">Нейрон</span><span class="tag">Дадал</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">📔</div><div class="lesson-activity">Дадлын дэвтэр</div></div>
+    </div>
+
+    <div class="lesson-card l7">
+      <div class="lesson-num-block"><div class="num">07</div><div class="week">7-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">😤</div>
+        <div class="lesson-info">
+          <h3>Бүтэлгүйтэлд яаж хандах вэ?</h3>
+          <p>Алдсан үед кортизол нэмэгдэж, тэвчих хүч буурдаг. Тархиа яаж дахин асаах вэ?</p>
+          <div class="lesson-tags"><span class="tag">Алдаа</span><span class="tag">Тэвчих</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🎭</div><div class="lesson-activity">Дүрд тоглох</div></div>
+    </div>
+
+    <div class="lesson-card l8">
+      <div class="lesson-num-block"><div class="num">08</div><div class="week">8-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">📱</div>
+        <div class="lesson-info">
+          <h3>Дижитал ертөнц дэх сахилга бат</h3>
+          <p>Утас, тоглоом яаж дофаминыг "хулгайлдаг" вэ? Screen time-аа өөрөө удирдах арга.</p>
+          <div class="lesson-tags"><span class="tag">Дофамин</span><span class="tag">Технологи</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">⏱️</div><div class="lesson-activity">Цагийн дасгал</div></div>
+    </div>
+
+    <div class="lesson-card l9">
+      <div class="lesson-num-block"><div class="num">09</div><div class="week">9-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🌙</div>
+        <div class="lesson-info">
+          <h3>Нойр, хоол, дасгал — Сахилга батын эрчим хүч</h3>
+          <p>Prefrontal cortex-ийг тэжээдэг гурван зүйл. Нойр дутахад яагаад тэвчиж чадахгүй болдог вэ?</p>
+          <div class="lesson-tags"><span class="tag">Нойр</span><span class="tag">Эрч хүч</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">📊</div><div class="lesson-activity">Хяналтын хуудас</div></div>
+    </div>
+
+    <div class="lesson-card l10">
+      <div class="lesson-num-block"><div class="num">10</div><div class="week">10-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🏆</div>
+        <div class="lesson-info">
+          <h3>Миний 30 хоногийн сахилга батын төлөвлөгөө</h3>
+          <p>10 хичээлийн замналаа нэгтгэж, дадлын систем бүтээж, өөртөө амлалт өгнө.</p>
+          <div class="lesson-tags"><span class="tag">Дүгнэлт</span><span class="tag">Амлалт</span></div>
+        </div>
+      </div>
+      <div class="lesson-right"><div class="activity-icon">🏅</div><div class="lesson-activity">Баярын арга хэмжээ</div></div>
+    </div>
+
+  </div>
+
+  <!-- BRAIN MODEL -->
+  <div class="brain-section">
+    <div class="brain-card">
+      <div class="b-icon">🦎</div>
+      <div class="b-name">Мөлхөгч тархи</div>
+      <div class="b-desc">"Одоо л хүсч байна!" — аюулаас зугтах, шууд шагнал авах</div>
+    </div>
+    <div class="brain-card">
+      <div class="b-icon">🐘</div>
+      <div class="b-name">Амигдала</div>
+      <div class="b-desc">"Аюул! Стресс!" — кортизол ялгаруулж тэвчихэд саад болно</div>
+    </div>
+    <div class="brain-card">
+      <div class="b-icon">🧠</div>
+      <div class="b-name">Prefrontal Cortex</div>
+      <div class="b-desc">"Хойшлуулж болно" — сахилга бат энд бүтдэг. Сургаж болно!</div>
+    </div>
+  </div>
+
+  <!-- OUTCOMES -->
+  <div class="outcome">
+    <div class="outcome-item">
+      <div class="o-icon">🎯</div>
+      <div class="o-title">Зорилгод хүрэх</div>
+      <div class="o-desc">Том зорилгоо жижиг алхмаар биелүүлэх чадвар</div>
+    </div>
+    <div class="outcome-item">
+      <div class="o-icon">🧠</div>
+      <div class="o-title">Тархиа удирдах</div>
+      <div class="o-desc">Уруу таталт, дофаминыг өөрөө зохицуулна</div>
+    </div>
+    <div class="outcome-item">
+      <div class="o-icon">🔥</div>
+      <div class="o-title">Дадал бүтээх</div>
+      <div class="o-desc">21 хоногт шинэ эерэг дадал тогтоох систем</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">DREAM DISCOVERY <span>ACADEMY</span></div>
+    <div class="footer-info">Баруун 4 зам · Жэм палас · 7 давхар</div>
+    <div class="footer-cta">Элсэх ↗</div>
+  </div>
+
+</div>
+</body>
+</html>

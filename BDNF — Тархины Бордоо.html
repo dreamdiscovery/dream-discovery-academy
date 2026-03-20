@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDNF — Тархины Бордоо</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: #f0fdf4;
+  font-family: 'Nunito', sans-serif;
+  display: flex; justify-content: center;
+  padding: 40px 16px;
+}
+.poster { width: 680px; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(145deg, #052e16, #14532d, #166534);
+  border-radius: 28px 28px 0 0;
+  padding: 44px 44px 36px;
+  position: relative; overflow: hidden;
+}
+.header-glow1 { position:absolute; top:-60px; right:-40px; width:260px; height:260px; background:radial-gradient(circle,rgba(74,222,128,0.2) 0%,transparent 70%); border-radius:50%; }
+.header-glow2 { position:absolute; bottom:-60px; left:-40px; width:200px; height:200px; background:radial-gradient(circle,rgba(253,224,71,0.12) 0%,transparent 70%); border-radius:50%; }
+.header-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; position:relative; z-index:1; }
+.brand { display:flex; align-items:center; gap:10px; }
+.brand-icon { width:40px; height:40px; background:linear-gradient(135deg,#16a34a,#4ade80); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.brand-name { font-family:'Baloo 2',cursive; font-size:14px; font-weight:700; color:rgba(255,255,255,0.55); }
+.brand-name span { color:#86efac; }
+.lesson-tag { background:rgba(134,239,172,0.15); border:1px solid rgba(134,239,172,0.3); border-radius:20px; padding:6px 16px; font-size:12px; font-weight:800; color:#86efac; text-transform:uppercase; letter-spacing:1.5px; }
+.header-content { position:relative; z-index:1; display:flex; gap:24px; align-items:flex-start; }
+.header-left { flex:1; }
+.header-emoji { font-size:72px; line-height:1; margin-bottom:12px; display:block; animation:grow 3s ease-in-out infinite; }
+@keyframes grow { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+.header h1 { font-family:'Baloo 2',cursive; font-size:48px; font-weight:800; color:#fff; line-height:1.1; margin-bottom:8px; }
+.header h1 span { background:linear-gradient(90deg,#86efac,#fde047); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.header-sub { font-size:14px; color:rgba(255,255,255,0.55); line-height:1.7; margin-bottom:20px; }
+.header-pills { display:flex; gap:8px; flex-wrap:wrap; }
+.pill { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:5px 14px; font-size:12px; font-weight:700; color:rgba(255,255,255,0.65); }
+.pill.green { background:rgba(134,239,172,0.15); border-color:rgba(134,239,172,0.3); color:#86efac; }
+.header-right {
+  flex-shrink:0;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px; padding:20px 18px;
+  text-align:center; min-width:140px;
+}
+.header-right .stat-num { font-family:'Baloo 2',cursive; font-size:36px; font-weight:800; color:#fde047; line-height:1; }
+.header-right .stat-lbl { font-size:11px; color:rgba(255,255,255,0.45); margin-top:4px; line-height:1.4; }
+.header-right .stat-divider { height:1px; background:rgba(255,255,255,0.08); margin:12px 0; }
+
+/* ANALOGY */
+.analogy-section {
+  background: #fff;
+  padding: 28px 44px;
+  border-bottom: 2px solid #dcfce7;
+}
+.analogy-grid { display:grid; grid-template-columns:1fr auto 1fr; gap:0; align-items:center; }
+.analogy-card {
+  background: #f0fdf4;
+  border-radius: 18px;
+  border: 2px solid #bbf7d0;
+  padding: 20px 18px; text-align:center;
+}
+.analogy-card .a-icon { font-size:36px; margin-bottom:10px; }
+.analogy-card .a-title { font-size:14px; font-weight:800; color:#166534; margin-bottom:6px; }
+.analogy-card .a-items { display:flex; flex-direction:column; gap:4px; }
+.analogy-card .a-item { font-size:12px; color:#555; display:flex; align-items:center; gap:6px; }
+.analogy-card .a-item::before { content:'→'; color:#16a34a; font-weight:800; }
+.analogy-equals {
+  width:60px; text-align:center;
+  font-family:'Baloo 2',cursive;
+  font-size:28px; font-weight:800; color:#16a34a;
+}
+
+/* PATHWAY */
+.pathway-section {
+  background: #f0fdf4;
+  padding: 28px 44px;
+  border-bottom: 2px solid #dcfce7;
+}
+.sec-title { font-size:11px; font-weight:800; color:#16a34a; text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+.sec-title::after { content:''; flex:1; height:1px; background:#bbf7d0; }
+.pathway {
+  display:flex; align-items:center; gap:0;
+  background:#fff; border-radius:18px;
+  border:2px solid #bbf7d0;
+  overflow:hidden;
+}
+.path-step {
+  flex:1; padding:18px 14px; text-align:center;
+  border-right:2px dashed #dcfce7;
+  position:relative;
+}
+.path-step:last-child { border-right:none; }
+.path-step .ps-icon { font-size:28px; margin-bottom:8px; }
+.path-step .ps-title { font-size:12px; font-weight:800; color:#166534; margin-bottom:4px; line-height:1.3; }
+.path-step .ps-desc { font-size:10px; color:#888; line-height:1.4; }
+.path-arrow {
+  width:32px; flex-shrink:0;
+  text-align:center;
+  font-size:20px; color:#86efac;
+  font-weight:800;
+}
+
+/* TRIGGERS */
+.triggers-section {
+  background: #fff;
+  padding: 28px 44px;
+}
+.triggers-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.trigger-card {
+  border-radius:18px; overflow:hidden;
+  border:1.5px solid #f0f0f0;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.trigger-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.08); }
+.trigger-header {
+  padding:16px 18px 12px;
+  display:flex; align-items:center; gap:12px;
+}
+.trigger-icon { font-size:28px; }
+.trigger-title-group h3 { font-size:15px; font-weight:800; color:#1a1a2e; }
+.trigger-title-group .t-sub { font-size:11px; color:#aaa; font-weight:700; }
+.trigger-body { padding:0 18px 16px; }
+.trigger-body p { font-size:12px; color:#666; line-height:1.6; margin-bottom:10px; }
+.trigger-stat {
+  display:inline-flex; align-items:center; gap:6px;
+  border-radius:10px; padding:4px 10px;
+  font-size:11px; font-weight:800;
+}
+.trigger-foods { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.food-tag { font-size:11px; font-weight:700; padding:3px 9px; border-radius:10px; }
+
+/* SCIENCE FACTS */
+.facts-section {
+  background: linear-gradient(135deg, #052e16, #14532d);
+  padding: 28px 44px;
+}
+.facts-title { font-size:11px; font-weight:800; color:#86efac; text-transform:uppercase; letter-spacing:2px; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.facts-title::after { content:''; flex:1; height:1px; background:rgba(134,239,172,0.2); }
+.facts-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.fact-card {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(134,239,172,0.15);
+  border-radius:16px; padding:16px 18px;
+  display:flex; gap:12px; align-items:flex-start;
+}
+.fact-card .fc-icon { font-size:24px; flex-shrink:0; }
+.fact-card .fc-title { font-size:13px; font-weight:800; color:#86efac; margin-bottom:4px; }
+.fact-card .fc-desc { font-size:12px; color:rgba(255,255,255,0.5); line-height:1.5; }
+.fact-card .fc-num { font-family:'Baloo 2',cursive; font-size:22px; font-weight:800; color:#fde047; }
+
+/* LOW BDNF */
+.low-section {
+  background:#fff;
+  padding:24px 44px;
+  border-bottom:2px solid #fee2e2;
+}
+.low-title { font-size:11px; font-weight:800; color:#dc2626; text-transform:uppercase; letter-spacing:2px; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.low-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+.low-card { background:#fff5f5; border:1.5px solid #fecaca; border-radius:14px; padding:14px 12px; text-align:center; }
+.low-card .l-icon { font-size:24px; margin-bottom:6px; }
+.low-card .l-cause { font-size:10px; font-weight:800; color:#dc2626; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; }
+.low-card .l-effect { font-size:12px; color:#555; line-height:1.4; }
+.low-divider { text-align:center; margin:14px 0 0; font-size:12px; color:#aaa; }
+
+/* CHILD EXPLAIN */
+.explain-section {
+  background:linear-gradient(135deg,#052e16,#0f3d2e);
+  padding:28px 44px;
+}
+.explain-box {
+  background:rgba(134,239,172,0.08);
+  border:1px solid rgba(134,239,172,0.2);
+  border-radius:20px; padding:24px;
+}
+.explain-box .e-tag { font-size:11px; font-weight:800; color:#86efac; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px; }
+.explain-box .e-text { font-size:15px; color:rgba(255,255,255,0.85); line-height:1.8; }
+.explain-box .e-text strong { color:#86efac; }
+.explain-box .e-text em { color:#fde047; font-style:normal; }
+
+/* ACTION BOX */
+.action-section {
+  background:#fff;
+  padding:24px 44px;
+}
+.action-box {
+  background:linear-gradient(135deg,#f0fdf4,#fff);
+  border:2px solid #bbf7d0;
+  border-radius:18px; padding:20px 24px;
+}
+.action-box .ab-title { font-family:'Baloo 2',cursive; font-size:18px; font-weight:700; color:#166534; margin-bottom:14px; }
+.action-steps { display:flex; flex-direction:column; gap:10px; }
+.action-step { display:flex; align-items:center; gap:12px; }
+.action-step .as-num { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#16a34a,#4ade80); color:#fff; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.action-step .as-text { font-size:13px; color:#444; line-height:1.5; }
+.action-step .as-text strong { color:#166534; }
+
+/* FOOTER */
+.footer { background:#020d05; border-radius:0 0 28px 28px; padding:18px 44px; display:flex; align-items:center; justify-content:space-between; }
+.footer-brand { font-family:'Baloo 2',cursive; font-size:15px; font-weight:700; color:rgba(255,255,255,0.3); }
+.footer-brand span { color:#86efac; }
+.footer-info { font-size:11px; color:rgba(255,255,255,0.2); }
+.footer-cta { background:linear-gradient(135deg,#16a34a,#4ade80); color:#fff; font-size:11px; font-weight:800; padding:8px 18px; border-radius:20px; text-transform:uppercase; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-glow1"></div>
+    <div class="header-glow2"></div>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">🎯</div>
+        <div class="brand-name">DREAM DISCOVERY <span>ACADEMY</span></div>
+      </div>
+      <div class="lesson-tag">Төвлөрөл цуврал · Хичээл 9</div>
+    </div>
+    <div class="header-content">
+      <div class="header-left">
+        <span class="header-emoji">🌱</span>
+        <h1>BDNF —<br><span>Тархины Бордоо</span></h1>
+        <p class="header-sub">Brain-Derived Neurotrophic Factor — тархинд шинэ нейрон ургуулж,<br>суралцах, санах, төвлөрөх чадварыг нэмэгдүүлдэг байгалийн гайхамшиг</p>
+        <div class="header-pills">
+          <div class="pill green">10–13 нас</div>
+          <div class="pill">🏃 Дасгал</div>
+          <div class="pill">🧠 Neurogenesis</div>
+          <div class="pill">📈 +200% BDNF</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="stat-num">200%</div>
+        <div class="stat-lbl">10 мин гүйсний дараа BDNF нэмэгддэг</div>
+        <div class="stat-divider"></div>
+        <div class="stat-num" style="font-size:24px">2–3ц</div>
+        <div class="stat-lbl">Нөлөө үргэлжлэх хугацаа</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALOGY -->
+  <div class="analogy-section">
+    <div class="sec-title">BDNF яаж ажилладаг вэ? — Энгийн тайлбар</div>
+    <div class="analogy-grid">
+      <div class="analogy-card">
+        <div class="a-icon">🌿</div>
+        <div class="a-title">Ургамал + Бордоо</div>
+        <div class="a-items">
+          <div class="a-item">Үндэс гүнзгийрнэ</div>
+          <div class="a-item">Навч ургана</div>
+          <div class="a-item">Жимс гарна</div>
+          <div class="a-item">Хүчтэй болно</div>
+        </div>
+      </div>
+      <div class="analogy-equals">=</div>
+      <div class="analogy-card" style="background:#eff6ff;border-color:#bfdbfe">
+        <div class="a-icon">🧠</div>
+        <div class="a-title">Тархи + BDNF</div>
+        <div class="a-items">
+          <div class="a-item" style="color:#1d4ed8">Шинэ нейрон үүснэ</div>
+          <div class="a-item" style="color:#1d4ed8">Холболт бэхдэнэ</div>
+          <div class="a-item" style="color:#1d4ed8">Санах ой өснө</div>
+          <div class="a-item" style="color:#1d4ed8">Ухаантай болно</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PATHWAY -->
+  <div class="pathway-section">
+    <div class="sec-title">BDNF-ийн замнал — дасгалаас тархи хүртэл</div>
+    <div class="pathway">
+      <div class="path-step">
+        <div class="ps-icon">🏃</div>
+        <div class="ps-title">Биеийн дасгал</div>
+        <div class="ps-desc">10+ минут зүрх хурдасна</div>
+      </div>
+      <div class="path-arrow">→</div>
+      <div class="path-step">
+        <div class="ps-icon">❤️</div>
+        <div class="ps-title">Цус урсгал</div>
+        <div class="ps-desc">Тархинд цус илүү хүрнэ</div>
+      </div>
+      <div class="path-arrow">→</div>
+      <div class="path-step">
+        <div class="ps-icon">✨</div>
+        <div class="ps-title">BDNF ялгарна</div>
+        <div class="ps-desc">200% нэмэгдэнэ</div>
+      </div>
+      <div class="path-arrow">→</div>
+      <div class="path-step">
+        <div class="ps-icon">🌱</div>
+        <div class="ps-title">Нейрон ургана</div>
+        <div class="ps-desc">Hippocampus дахь шинэ эс</div>
+      </div>
+      <div class="path-arrow">→</div>
+      <div class="path-step">
+        <div class="ps-icon">🎯</div>
+        <div class="ps-title">Суралцах чадвар</div>
+        <div class="ps-desc">2-3 цаг хамгийн сайн байна</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRIGGERS -->
+  <div class="triggers-section">
+    <div class="sec-title">BDNF яаж нэмэгдүүлэх вэ?</div>
+    <div class="triggers-grid">
+
+      <div class="trigger-card" style="border-color:#dcfce7">
+        <div class="trigger-header" style="background:#f0fdf4">
+          <div class="trigger-icon">🏃</div>
+          <div class="trigger-title-group">
+            <h3>Биеийн дасгал</h3>
+            <div class="t-sub">Хамгийн хүчтэй арга</div>
+          </div>
+        </div>
+        <div class="trigger-body">
+          <p>Зөвхөн 10 минут гүйх, харайх, бүжиглэхэд BDNF <strong style="color:#16a34a">200-300%</strong> нэмэгддэг. Нөлөө нь 2-3 цаг үргэлжилдэг тул дасгалын дараа суралцах нь хамгийн үр дүнтэй.</p>
+          <div class="trigger-stat" style="background:#dcfce7;color:#166534">⚡ +200% BDNF · 10 минутад</div>
+        </div>
+      </div>
+
+      <div class="trigger-card" style="border-color:#dbeafe">
+        <div class="trigger-header" style="background:#eff6ff">
+          <div class="trigger-icon">😴</div>
+          <div class="trigger-title-group">
+            <h3>Гүн нойр (N3)</h3>
+            <div class="t-sub">Шөнийн нөхөн сэргэлт</div>
+          </div>
+        </div>
+        <div class="trigger-body">
+          <p>N3 буюу гүн нойрны үед BDNF хамгийн их ялгарна. Өдрийн туршид сурсан зүйл нойрны үед BDNF-ийн тусламжтайгаар тархинд <strong style="color:#1d4ed8">бэхжиж, суурьшдаг.</strong></p>
+          <div class="trigger-stat" style="background:#dbeafe;color:#1d4ed8">🌙 9-10 цаг нойр = хамгийн их BDNF</div>
+        </div>
+      </div>
+
+      <div class="trigger-card" style="border-color:#fef9c3">
+        <div class="trigger-header" style="background:#fefce8">
+          <div class="trigger-icon">🥦</div>
+          <div class="trigger-title-group">
+            <h3>Хоол хүнс</h3>
+            <div class="t-sub">Тархины шатахуун</div>
+          </div>
+        </div>
+        <div class="trigger-body">
+          <p>Зарим хоол BDNF ялгаруулах эд эсийг тэжээдэг:</p>
+          <div class="trigger-foods">
+            <div class="food-tag" style="background:#fef9c3;color:#b45309">🐟 Загас</div>
+            <div class="food-tag" style="background:#fef9c3;color:#b45309">🫐 Нил ягаан</div>
+            <div class="food-tag" style="background:#fef9c3;color:#b45309">🍫 Хар шоколад</div>
+            <div class="food-tag" style="background:#fef9c3;color:#b45309">🥜 Самар</div>
+            <div class="food-tag" style="background:#fef9c3;color:#b45309">🌿 Куркум</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trigger-card" style="border-color:#ede9fe">
+        <div class="trigger-header" style="background:#faf5ff">
+          <div class="trigger-icon">🧘</div>
+          <div class="trigger-title-group">
+            <h3>Бясалгал</h3>
+            <div class="t-sub">Удаан боловч тогтвортой</div>
+          </div>
+        </div>
+        <div class="trigger-body">
+          <p>Тогтмол бясалгал хийх нь кортизолыг бууруулж, BDNF-ийг аажмаар нэмэгдүүлнэ. <strong style="color:#7c3aed">Долоо хоногийн дараа</strong> тархинд мэдэгдэхүйц өөрчлөлт гардаг.</p>
+          <div class="trigger-stat" style="background:#ede9fe;color:#7c3aed">🧘 5 мин/өдөр → 7 хоногт нөлөө</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCIENCE FACTS -->
+  <div class="facts-section">
+    <div class="facts-title">🔬 Шинжлэх ухааны баримтууд</div>
+    <div class="facts-grid">
+      <div class="fact-card">
+        <div class="fc-icon">🎓</div>
+        <div>
+          <div class="fc-title">Harvard судалгаа</div>
+          <div class="fc-num">+17%</div>
+          <div class="fc-desc">Шалгалтын өмнө 20 минут алхсан оюутнуудын дүн 17% өндөр байсан</div>
+        </div>
+      </div>
+      <div class="fact-card">
+        <div class="fc-icon">🏫</div>
+        <div>
+          <div class="fc-title">Naperville сургууль (АНУ)</div>
+          <div class="fc-num">#1</div>
+          <div class="fc-desc">Математикийн хичээлийн өмнө гүйлт хийсэн анги улсын хэмжээнд 1-р байр эзэлсэн</div>
+        </div>
+      </div>
+      <div class="fact-card">
+        <div class="fc-icon">⏱️</div>
+        <div>
+          <div class="fc-title">Хамгийн богино хугацаа</div>
+          <div class="fc-num">10 мин</div>
+          <div class="fc-desc">Ердөө 10 минутын дасгал BDNF-ийг мэдэгдэхүйц нэмэгдүүлэхэд хангалттай</div>
+        </div>
+      </div>
+      <div class="fact-card">
+        <div class="fc-icon">🧠</div>
+        <div>
+          <div class="fc-title">Hippocampus өснө</div>
+          <div class="fc-num">2%</div>
+          <div class="fc-desc">Тогтмол дасгал хийсэн хүний санах ойн төв жилд 2% өсдөг — өндөр настай ч!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOW BDNF -->
+  <div class="low-section">
+    <div class="low-title">⚠️ BDNF буурахад юу болдог вэ?</div>
+    <div class="low-grid">
+      <div class="low-card">
+        <div class="l-icon">😴</div>
+        <div class="l-cause">Нойр дутах</div>
+        <div class="l-effect">Санах ой муудаж, суралцах хэцүү болно</div>
+      </div>
+      <div class="low-card">
+        <div class="l-icon">😰</div>
+        <div class="l-cause">Стресс ихсэх</div>
+        <div class="l-effect">Кортизол BDNF-ийг идэвхгүй болгоно</div>
+      </div>
+      <div class="low-card">
+        <div class="l-icon">📱</div>
+        <div class="l-cause">Хөдөлгөөнгүй байдал</div>
+        <div class="l-effect">Тархинд цус хүрэлцэхгүй, BDNF буурна</div>
+      </div>
+      <div class="low-card">
+        <div class="l-icon">🍬</div>
+        <div class="l-cause">Сахар их идэх</div>
+        <div class="l-effect">Тархины үрэвсэл үүсч BDNF буурна</div>
+      </div>
+      <div class="low-card">
+        <div class="l-icon">🎯</div>
+        <div class="l-cause">Төвлөрөл буурна</div>
+        <div class="l-effect">Анхаарал тогтоох чадвар муудна</div>
+      </div>
+      <div class="low-card">
+        <div class="l-icon">😔</div>
+        <div class="l-cause">Сэтгэл гутрал</div>
+        <div class="l-effect">BDNF бага байх нь гутралтай холбоотой</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHILD EXPLAIN -->
+  <div class="explain-section">
+    <div class="explain-box">
+      <div class="e-tag">🌱 Хүүхдэд ингэж тайлбарла</div>
+      <div class="e-text">
+        "Тархи бол <strong>хөрс шиг юм</strong>. BDNF бол тэр хөрсний <strong>бордоо</strong>. Биеийн дасгал хийх бүрт тархинд бордоо нэмэгдэж, <em>шинэ ой тогтоолтын зам тавигддаг</em>. Тийм учраас гүйсний дараа суралцвал <strong>илүү хурдан ойлгодог</strong> — энэ бол тархины байгалийн шагнал! Дараагийн удаа шалгалтын өмнө <em>10 минут харайгаарай</em> — тархинаас баярлах болно!"
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTION -->
+  <div class="action-section">
+    <div class="action-box">
+      <div class="ab-title">🎯 Өнөөдрөөс эхлэх 3 алхам</div>
+      <div class="action-steps">
+        <div class="action-step">
+          <div class="as-num">1</div>
+          <div class="as-text"><strong>Суралцахын өмнө 10 минут хөдөл</strong> — гүй, харай, бүжиглэ. Ямар ч хэлбэр байлаа. Тархи бэлдэгдэнэ.</div>
+        </div>
+        <div class="action-step">
+          <div class="as-num">2</div>
+          <div class="as-text"><strong>9 цаг унт</strong> — BDNF шөнийн цагт хамгийн их ялгарна. Нойр бол суралцлын үргэлжлэл.</div>
+        </div>
+        <div class="action-step">
+          <div class="as-num">3</div>
+          <div class="as-text"><strong>Загас, самар, нил ягаан жимс ид</strong> — тархины бордоог хоолоор тэжээ. Өдөр бүр нэг алхам.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">DREAM DISCOVERY <span>ACADEMY</span></div>
+    <div class="footer-info">Баруун 4 зам · Жэм палас · 7 давхар</div>
+    <div class="footer-cta">Элсэх ↗</div>
+  </div>
+
+</div>
+</body>
+</html>

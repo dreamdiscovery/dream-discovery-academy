@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Миний Wellbeing Трекер — Dream Discovery Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: linear-gradient(135deg, #0f0c1e 0%, #1a1035 100%);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  padding: 24px 16px;
+  color: #fff;
+}
+
+/* ── TOP HEADER ── */
+.app-header {
+  max-width: 480px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+.app-logo {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, #7B2FBE, #4CC9F0);
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; margin: 0 auto 12px;
+  box-shadow: 0 8px 32px rgba(123,47,190,0.4);
+}
+.app-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 22px; font-weight: 800; color: #fff;
+  margin-bottom: 4px;
+}
+.app-sub { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+/* ── NAME + DATE ── */
+.user-bar {
+  max-width: 480px; margin: 0 auto 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px; padding: 14px 18px;
+  display: flex; gap: 12px; align-items: center;
+}
+.user-avatar {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, #FF6B6B, #FFD166);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.user-info { flex: 1; }
+.user-name-input {
+  background: transparent; border: none; outline: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 800; color: #fff;
+  width: 100%;
+}
+.user-name-input::placeholder { color: rgba(255,255,255,0.25); }
+.user-date { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+/* ── XP BAR ── */
+.xp-bar-section {
+  max-width: 480px; margin: 0 auto 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px; padding: 14px 18px;
+}
+.xp-top {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 10px;
+}
+.xp-label { font-size: 13px; font-weight: 800; color: rgba(255,255,255,0.6); }
+.xp-count { font-family: 'Baloo 2', cursive; font-size: 18px; font-weight: 800; color: #FFD166; }
+.xp-track { height: 12px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; }
+.xp-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #7B2FBE, #4CC9F0); transition: width 0.6s ease; }
+.xp-msg { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 6px; text-align: center; }
+
+/* ── WEEK SELECTOR ── */
+.week-section {
+  max-width: 480px; margin: 0 auto 20px;
+}
+.week-title {
+  font-size: 11px; font-weight: 800;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase; letter-spacing: 2px;
+  margin-bottom: 10px; text-align: center;
+}
+.week-days {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+}
+.day-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 8px 4px;
+  text-align: center; cursor: pointer;
+  transition: all 0.2s;
+}
+.day-btn.active {
+  background: linear-gradient(135deg, rgba(123,47,190,0.4), rgba(76,201,240,0.2));
+  border-color: rgba(123,47,190,0.5);
+}
+.day-btn.done { border-color: rgba(6,214,160,0.4); background: rgba(6,214,160,0.1); }
+.day-btn .d-name { font-size: 10px; font-weight: 800; color: rgba(255,255,255,0.45); text-transform: uppercase; }
+.day-btn .d-num { font-family: 'Baloo 2', cursive; font-size: 16px; font-weight: 800; color: #fff; }
+.day-btn .d-dot { width: 6px; height: 6px; border-radius: 50%; margin: 3px auto 0; }
+
+/* ── HABITS ── */
+.habits-section { max-width: 480px; margin: 0 auto 16px; }
+.habits-title {
+  font-size: 11px; font-weight: 800;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase; letter-spacing: 2px;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.habits-title::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.07); }
+
+.habit-item {
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.07);
+  border-radius: 18px; padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  transition: all 0.25s;
+  user-select: none;
+}
+.habit-item:hover { background: rgba(255,255,255,0.08); transform: translateX(3px); }
+.habit-item.checked {
+  background: rgba(6,214,160,0.1);
+  border-color: rgba(6,214,160,0.35);
+}
+.habit-item.checked .habit-check { background: #06D6A0; border-color: #06D6A0; }
+.habit-item.checked .habit-check::after { opacity: 1; }
+.habit-item.checked .habit-name { color: rgba(255,255,255,0.5); text-decoration: line-through; }
+
+.habit-icon {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.habit-content { flex: 1; }
+.habit-name { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 2px; transition: all 0.25s; }
+.habit-desc { font-size: 11px; color: rgba(255,255,255,0.35); line-height: 1.4; }
+.habit-xp {
+  font-size: 11px; font-weight: 800; color: #FFD166;
+  flex-shrink: 0;
+}
+.habit-check {
+  width: 26px; height: 26px; border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s; position: relative;
+}
+.habit-check::after {
+  content: '✓';
+  color: #fff; font-size: 14px; font-weight: 900;
+  opacity: 0; transition: opacity 0.2s;
+}
+
+/* ── STREAK ── */
+.streak-section {
+  max-width: 480px; margin: 0 auto 16px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+}
+.streak-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 14px 12px; text-align: center;
+}
+.streak-card .sc-icon { font-size: 24px; margin-bottom: 6px; }
+.streak-card .sc-num { font-family:'Baloo 2',cursive; font-size:24px; font-weight:800; line-height:1; margin-bottom:3px; }
+.streak-card .sc-lbl { font-size:10px; color:rgba(255,255,255,0.4); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; }
+
+/* ── QUOTE ── */
+.quote-section {
+  max-width: 480px; margin: 0 auto 16px;
+  background: linear-gradient(135deg, rgba(123,47,190,0.2), rgba(76,201,240,0.1));
+  border: 1px solid rgba(123,47,190,0.25);
+  border-radius: 18px; padding: 18px 20px;
+  text-align: center;
+}
+.quote-text {
+  font-family: 'Baloo 2', cursive;
+  font-size: 15px; font-weight: 700; color: #fff;
+  line-height: 1.6; margin-bottom: 6px;
+}
+.quote-text span { color: #FFD166; }
+.quote-author { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+/* ── CELEBRATION ── */
+.celebration {
+  max-width: 480px; margin: 0 auto 16px;
+  background: linear-gradient(135deg, rgba(6,214,160,0.15), rgba(76,201,240,0.1));
+  border: 1px solid rgba(6,214,160,0.3);
+  border-radius: 18px; padding: 20px;
+  text-align: center; display: none;
+}
+.celebration.show { display: block; animation: popIn 0.4s ease; }
+@keyframes popIn { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+.celebration h3 { font-family:'Baloo 2',cursive; font-size:22px; font-weight:800; color:#06D6A0; margin-bottom:6px; }
+.celebration p { font-size:13px; color:rgba(255,255,255,0.6); }
+
+/* ── FOOTER ── */
+.app-footer {
+  max-width: 480px; margin: 20px auto 0;
+  text-align: center;
+  font-size: 11px; color: rgba(255,255,255,0.2);
+  padding-bottom: 20px;
+}
+.app-footer span { color: #A78BFA; }
+
+/* Confetti */
+.confetti-container {
+  position: fixed; inset: 0; pointer-events: none; z-index: 999;
+}
+.confetti-piece {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  animation: confettiFall 2s ease-in forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="confetti-container" class="confetti-container"></div>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="app-logo">🌟</div>
+  <div class="app-title">Миний Wellbeing Трекер</div>
+  <div class="app-sub">Dream Discovery Academy · Өдөр бүр нэг алхам</div>
+</div>
+
+<!-- USER BAR -->
+<div class="user-bar">
+  <div class="user-avatar">🦋</div>
+  <div class="user-info">
+    <input class="user-name-input" type="text" placeholder="Нэрээ бич..." id="userName">
+    <div class="user-date" id="todayDate"></div>
+  </div>
+</div>
+
+<!-- XP BAR -->
+<div class="xp-bar-section">
+  <div class="xp-top">
+    <div class="xp-label">⚡ Өнөөдрийн явц</div>
+    <div class="xp-count"><span id="checkedCount">0</span>/9 дадал</div>
+  </div>
+  <div class="xp-track">
+    <div class="xp-fill" id="xpFill" style="width:0%"></div>
+  </div>
+  <div class="xp-msg" id="xpMsg">Эхний дадлаа бөглөөрэй! 💪</div>
+</div>
+
+<!-- WEEK DAYS -->
+<div class="week-section">
+  <div class="week-title">7 хоногийн явц</div>
+  <div class="week-days" id="weekDays"></div>
+</div>
+
+<!-- HABITS -->
+<div class="habits-section">
+  <div class="habits-title">Өнөөдрийн дадлууд</div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 10)" data-id="1">
+    <div class="habit-icon" style="background:rgba(255,209,102,0.15)">🛏️</div>
+    <div class="habit-content">
+      <div class="habit-name">Ороо хураах</div>
+      <div class="habit-desc">Өглөө босоод тэр даруй ороо эмхэлнэ — сахилга батын эхлэл</div>
+    </div>
+    <div class="habit-xp">+10 XP</div>
+    <div class="habit-check"></div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 15)" data-id="2">
+    <div class="habit-icon" style="background:rgba(167,139,250,0.15)">🧘</div>
+    <div class="habit-content">
+      <div class="habit-name">Бясалгал 10-15 мин</div>
+      <div class="habit-desc">Амьсгалын дасгал, парасимпатик системийг идэвхжүүл</div>
+    </div>
+    <div class="habit-xp">+15 XP</div>
+    <div class="habit-check"></div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 15)" data-id="3">
+    <div class="habit-icon" style="background:rgba(6,214,160,0.15)">🏃</div>
+    <div class="habit-content">
+      <div class="habit-name">Дасгал хөдөлгөөн</div>
+      <div class="habit-desc">10+ минут — BDNF ялгаруулж тархийг бэлдэнэ</div>
+    </div>
+    <div class="habit-xp">+15 XP</div>
+    <div class="habit-check"></div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 10)" data-id="4">
+    <div class="habit-icon" style="background:rgba(255,165,0,0.15)">🙏</div>
+    <div class="habit-content">
+      <div class="habit-name">Талархал</div>
+      <div class="habit-desc">3 зүйлд талархах — серотонин нэмэгдэнэ</div>
+    </div>
+    <div class="habit-xp">+10 XP</div>
+    <div class="habit-check"></div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 15)" data-id="5">
+    <div class="habit-icon" style="background:rgba(100,149,237,0.15)">🌙</div>
+    <div class="habit-content">
+      <div class="habit-name">Цагтаа унтах</div>
+      <div class="habit-desc">9-10 цаг нойр — тархи цэвэрлэгдэж, BDNF ялгарна</div>
+    </div>
+    <div class="habit-xp">+15 XP</div>
+    <div class="habit-check"></div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 10)" data-id="6">
+    <div class="habit-icon" style="background:rgba(255,107,107,0.15)">📚</div>
+    <div class="habit-content">
+      <div class="habit-name">Ном унших</div>
+      <div class="habit-desc">15+ минут — тархийг тайвшруулж төвлөрлийг нэмэгдүүлнэ</div>
+    </div>
+    <div class="habit-xp">+10 XP</div>
+    <div class="habit-check"></div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 20)" data-id="7">
+    <div class="habit-icon" style="background:rgba(76,201,240,0.15)">🎯</div>
+    <div class="habit-content">
+      <div class="habit-name">Зорилгодоо цаг зарцуулах</div>
+      <div class="habit-desc">Мөрөөдлийнхөө төлөө нэг алхам хийх</div>
+    </div>
+    <div class="habit-xp">+20 XP</div>
+    <div class="habit-check"></div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 10)" data-id="8">
+    <div class="habit-icon" style="background:rgba(252,211,77,0.15)">🧹</div>
+    <div class="habit-content">
+      <div class="habit-name">Гэрээ цэвэрлэх</div>
+      <div class="habit-desc">Эмхэтгэсэн орчин — тайвшрасан тархи</div>
+    </div>
+    <div class="habit-xp">+10 XP</div>
+    <div class="habit-check"></div>
+  </div>
+
+  <div class="habit-item" onclick="toggleHabit(this, 5)" data-id="9">
+    <div class="habit-icon" style="background:rgba(103,232,249,0.15)">💧</div>
+    <div class="habit-content">
+      <div class="habit-name">Ус уух (8 аяга)</div>
+      <div class="habit-desc">Тархи 75% ус — хуурайшвал анхаарал буурна</div>
+    </div>
+    <div class="habit-xp">+5 XP</div>
+    <div class="habit-check"></div>
+  </div>
+
+</div>
+
+<!-- CELEBRATION -->
+<div class="celebration" id="celebration">
+  <div style="font-size:40px;margin-bottom:8px">🎉</div>
+  <h3>Бүх дадлаа дууслаа!</h3>
+  <p>Өнөөдөр чи тархинаа хамгийн сайн тэжээлээр хангасан.<br>Маргааш дахин уулзана! 🌟</p>
+</div>
+
+<!-- STREAKS -->
+<div class="streak-section">
+  <div class="streak-card">
+    <div class="sc-icon">🔥</div>
+    <div class="sc-num" id="streakDays" style="color:#FF6B6B">0</div>
+    <div class="sc-lbl">Өдрийн streak</div>
+  </div>
+  <div class="streak-card">
+    <div class="sc-icon">⭐</div>
+    <div class="sc-num" id="totalXP" style="color:#FFD166">0</div>
+    <div class="sc-lbl">Нийт XP</div>
+  </div>
+  <div class="streak-card">
+    <div class="sc-icon">✅</div>
+    <div class="sc-num" id="totalDone" style="color:#06D6A0">0</div>
+    <div class="sc-lbl">Нийт дадал</div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <div class="quote-text" id="dailyQuote"></div>
+  <div class="quote-author">— Dream Discovery Academy</div>
+</div>
+
+<!-- FOOTER -->
+<div class="app-footer">
+  <strong><span>Dream Discovery Academy</span></strong> · Баруун 4 зам · Жэм палас · 7 давхар
+</div>
+
+<script>
+// ── DATE ──
+const days = ['Ням','Дав','Мяг','Лха','Пүр','Баа','Бям'];
+const months = ['1-р сар','2-р сар','3-р сар','4-р сар','5-р сар','6-р сар','7-р сар','8-р сар','9-р сар','10-р сар','11-р сар','12-р сар'];
+const now = new Date();
+document.getElementById('todayDate').textContent =
+  now.getFullYear() + ' он · ' + months[now.getMonth()] + ' · ' + now.getDate() + ' · ' + days[now.getDay()];
+
+// ── QUOTES ──
+const quotes = [
+  'Өдөр бүрийн жижиг дадал нь <span>том өөрчлөлтийн</span> эх сурвалж.',
+  'Сахилга бат бол <span>өөрийгөө хайрлах</span> хамгийн өндөр хэлбэр.',
+  'Тархи чинь <span>өнөөдрийн дадлаар</span> маргааш илүү хүчтэй болно.',
+  'Нэг алхам <span>хангалттай</span> — эхлэхэд л хангалттай.',
+  'Чи <span>өнөөдөр</span> хийсэн зүйл чинь ирээдүйн чинь суурь.',
+  'Wellbeing бол <span>нэг удаагийн</span> зүйл биш — өдөр бүрийн сонголт.',
+  'Тайван тархи, <span>хүчтэй зүрх</span> — энэ бол чиний хамгийн том хөрөнгө.',
+];
+document.getElementById('dailyQuote').innerHTML = quotes[now.getDay() % quotes.length];
+
+// ── WEEK DAYS ──
+const dayNames = ['Ням','Дав','Мяг','Лха','Пүр','Баа','Бям'];
+const weekEl = document.getElementById('weekDays');
+for (let i = 0; i < 7; i++) {
+  const d = new Date(now);
+  d.setDate(now.getDate() - now.getDay() + i);
+  const isToday = d.toDateString() === now.toDateString();
+  const saved = localStorage.getItem('day_' + d.toDateString());
+  const div = document.createElement('div');
+  div.className = 'day-btn' + (isToday ? ' active' : '') + (saved === 'done' ? ' done' : '');
+  div.innerHTML = `<div class="d-name">${dayNames[i]}</div>
+    <div class="d-num">${d.getDate()}</div>
+    <div class="d-dot" style="background:${saved === 'done' ? '#06D6A0' : isToday ? '#A78BFA' : 'rgba(255,255,255,0.1)'}"></div>`;
+  weekEl.appendChild(div);
+}
+
+// ── STATE ──
+let totalXP = parseInt(localStorage.getItem('totalXP') || '0');
+let totalDone = parseInt(localStorage.getItem('totalDone') || '0');
+let streakDays = parseInt(localStorage.getItem('streakDays') || '0');
+let checkedToday = new Set(JSON.parse(localStorage.getItem('checkedToday_' + now.toDateString()) || '[]'));
+
+document.getElementById('totalXP').textContent = totalXP;
+document.getElementById('totalDone').textContent = totalDone;
+document.getElementById('streakDays').textContent = streakDays;
+
+// Restore today's checks
+checkedToday.forEach(id => {
+  const el = document.querySelector(`[data-id="${id}"]`);
+  if (el) {
+    el.classList.add('checked');
+  }
+});
+updateProgress();
+
+// ── TOGGLE ──
+function toggleHabit(el, xp) {
+  const id = el.getAttribute('data-id');
+  if (el.classList.contains('checked')) {
+    el.classList.remove('checked');
+    checkedToday.delete(id);
+    totalXP = Math.max(0, totalXP - xp);
+    totalDone = Math.max(0, totalDone - 1);
+  } else {
+    el.classList.add('checked');
+    checkedToday.add(id);
+    totalXP += xp;
+    totalDone++;
+    // Mini celebrate
+    showMiniXP(el, xp);
+  }
+  localStorage.setItem('checkedToday_' + now.toDateString(), JSON.stringify([...checkedToday]));
+  localStorage.setItem('totalXP', totalXP);
+  localStorage.setItem('totalDone', totalDone);
+  document.getElementById('totalXP').textContent = totalXP;
+  document.getElementById('totalDone').textContent = totalDone;
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = checkedToday.size;
+  const pct = (count / 9) * 100;
+  document.getElementById('checkedCount').textContent = count;
+  document.getElementById('xpFill').style.width = pct + '%';
+
+  const msgs = [
+    'Эхний дадлаа бөглөөрэй! 💪',
+    'Гайхалтай! Эхэллээ! 🌱',
+    'Сайн байна! Үргэлжлүүлэ! ⚡',
+    'Аваргаар явж байна! 🔥',
+    'Тал замдаа! Гайхалтай! 🎯',
+    'Ойрхон боллоо! Чадна! 💫',
+    'Бараг дууслаа! 🚀',
+    'Нэг үлдлээ! 🌟',
+    'Яг дуусаж байна! ⭐',
+    '🎉 БҮГДИЙГ ДУУСГАЛАА! БААТАР! 🏆',
+  ];
+  document.getElementById('xpMsg').textContent = msgs[count] || msgs[0];
+
+  if (count === 9) {
+    document.getElementById('celebration').classList.add('show');
+    localStorage.setItem('day_' + now.toDateString(), 'done');
+    // Update streak
+    streakDays++;
+    localStorage.setItem('streakDays', streakDays);
+    document.getElementById('streakDays').textContent = streakDays;
+    launchConfetti();
+  } else {
+    document.getElementById('celebration').classList.remove('show');
+  }
+}
+
+function showMiniXP(el, xp) {
+  const rect = el.getBoundingClientRect();
+  const div = document.createElement('div');
+  div.textContent = '+' + xp + ' XP';
+  div.style.cssText = `position:fixed;left:${rect.right - 60}px;top:${rect.top}px;
+    color:#FFD166;font-size:14px;font-weight:900;font-family:'Baloo 2',cursive;
+    animation:floatUp 1s ease forwards;pointer-events:none;z-index:999`;
+  document.body.appendChild(div);
+  const style = document.createElement('style');
+  style.textContent = '@keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}';
+  document.head.appendChild(style);
+  setTimeout(() => div.remove(), 1000);
+}
+
+function launchConfetti() {
+  const colors = ['#FF6B6B','#FFD166','#06D6A0','#4CC9F0','#A78BFA','#FF9A71'];
+  const container = document.getElementById('confetti-container');
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};
+        animation-delay:${Math.random()*0.5}s;animation-duration:${1.5+Math.random()}s;
+        border-radius:${Math.random()>0.5?'50%':'2px'}`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }, i * 30);
+  }
+}
+
+// Name save
+document.getElementById('userName').value = localStorage.getItem('userName') || '';
+document.getElementById('userName').addEventListener('input', e => {
+  localStorage.setItem('userName', e.target.value);
+});
+</script>
+</body>
+</html>

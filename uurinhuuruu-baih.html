@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Би хэн бэ? — 10 хичээлийн цуврал</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #f0f4ff;
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.poster {
+  width: 680px;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(145deg, #1a1035 0%, #2d1b69 50%, #1a2a5e 100%);
+  border-radius: 28px 28px 0 0;
+  padding: 40px 44px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.header-glow {
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(167,139,250,0.25) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.header-glow2 {
+  position: absolute;
+  bottom: -80px; left: -40px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(99,179,237,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  position: relative; z-index: 1;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.brand-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #7B2FBE, #A78BFA);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.brand-name {
+  font-family: 'Baloo 2', cursive;
+  font-size: 15px; font-weight: 700;
+  color: rgba(255,255,255,0.6);
+}
+.brand-name span { color: #A78BFA; }
+.lesson-count {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 12px; font-weight: 800;
+  color: #FFD700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+}
+.header-title {
+  position: relative; z-index: 1;
+}
+.header-title h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 52px; font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.header-title h1 span {
+  background: linear-gradient(90deg, #A78BFA, #67E8F9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.header-title .subtitle {
+  font-size: 16px; font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 20px;
+}
+.header-pills {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px; font-weight: 700;
+  color: rgba(255,255,255,0.75);
+}
+.pill.gold { background: rgba(255,215,0,0.15); border-color: rgba(255,215,0,0.3); color: #FFD700; }
+
+/* ── INTRO STRIP ── */
+.intro-strip {
+  background: #fff;
+  padding: 22px 44px;
+  border-bottom: 2px solid #f0f4ff;
+  display: flex;
+  gap: 32px;
+}
+.stat {
+  text-align: center;
+  flex: 1;
+}
+.stat .num {
+  font-family: 'Baloo 2', cursive;
+  font-size: 32px; font-weight: 800;
+  color: #7B2FBE;
+  line-height: 1;
+}
+.stat .lbl {
+  font-size: 12px; font-weight: 700;
+  color: #aaa;
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-top: 2px;
+}
+.stat-divider {
+  width: 1px; background: #f0f0f0; flex-shrink: 0;
+}
+
+/* ── LESSONS ── */
+.lessons {
+  background: #fff;
+  padding: 28px 32px;
+}
+.lessons-header {
+  font-size: 11px; font-weight: 800; color: #7B2FBE;
+  text-transform: uppercase; letter-spacing: 2px;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.lessons-header::after { content:''; flex:1; height:1px; background:#f0ecff; }
+
+.lesson-card {
+  display: flex;
+  gap: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  border: 1.5px solid #f0ecff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.lesson-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 24px rgba(123,47,190,0.1);
+}
+.lesson-card:last-child { margin-bottom: 0; }
+
+.lesson-num-block {
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px;
+  flex-shrink: 0;
+}
+.lesson-num-block .num {
+  font-family: 'Baloo 2', cursive;
+  font-size: 22px; font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+.lesson-num-block .week {
+  font-size: 9px; font-weight: 700;
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.lesson-body {
+  flex: 1;
+  padding: 14px 18px;
+  background: #fff;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.lesson-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.lesson-info { flex: 1; }
+.lesson-info h3 {
+  font-size: 15px; font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+.lesson-info p {
+  font-size: 12px; color: #999;
+  line-height: 1.5;
+}
+.lesson-tags {
+  display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap;
+}
+.tag {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 10px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+.lesson-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding-right: 16px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.lesson-activity {
+  font-size: 10px; font-weight: 700;
+  color: #ccc;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.activity-icon { font-size: 16px; }
+
+/* Color themes per lesson */
+.l1 .lesson-num-block { background: linear-gradient(160deg, #7B2FBE, #A78BFA); }
+.l1 .lesson-icon { background: #f4f0ff; }
+.l1 .tag { background: #f4f0ff; color: #7B2FBE; }
+
+.l2 .lesson-num-block { background: linear-gradient(160deg, #e11d74, #F472B6); }
+.l2 .lesson-icon { background: #fff0f7; }
+.l2 .tag { background: #fff0f7; color: #e11d74; }
+
+.l3 .lesson-num-block { background: linear-gradient(160deg, #d97706, #FBBF24); }
+.l3 .lesson-icon { background: #fffbeb; }
+.l3 .tag { background: #fffbeb; color: #d97706; }
+
+.l4 .lesson-num-block { background: linear-gradient(160deg, #0891b2, #67E8F9); }
+.l4 .lesson-icon { background: #ecfeff; }
+.l4 .tag { background: #ecfeff; color: #0891b2; }
+
+.l5 .lesson-num-block { background: linear-gradient(160deg, #059669, #34D399); }
+.l5 .lesson-icon { background: #ecfdf5; }
+.l5 .tag { background: #ecfdf5; color: #059669; }
+
+.l6 .lesson-num-block { background: linear-gradient(160deg, #dc2626, #F87171); }
+.l6 .lesson-icon { background: #fff5f5; }
+.l6 .tag { background: #fff5f5; color: #dc2626; }
+
+.l7 .lesson-num-block { background: linear-gradient(160deg, #7c3aed, #C084FC); }
+.l7 .lesson-icon { background: #faf5ff; }
+.l7 .tag { background: #faf5ff; color: #7c3aed; }
+
+.l8 .lesson-num-block { background: linear-gradient(160deg, #b45309, #FCD34D); }
+.l8 .lesson-icon { background: #fefce8; }
+.l8 .tag { background: #fefce8; color: #b45309; }
+
+.l9 .lesson-num-block { background: linear-gradient(160deg, #0f766e, #2DD4BF); }
+.l9 .lesson-icon { background: #f0fdfa; }
+.l9 .tag { background: #f0fdfa; color: #0f766e; }
+
+.l10 .lesson-num-block { background: linear-gradient(160deg, #1d4ed8, #60A5FA); }
+.l10 .lesson-icon { background: #eff6ff; }
+.l10 .tag { background: #eff6ff; color: #1d4ed8; }
+
+/* ── OUTCOME ── */
+.outcome {
+  background: linear-gradient(135deg, #1a1035, #2d1b69);
+  padding: 28px 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+.outcome-item {
+  text-align: center;
+}
+.outcome-item .o-icon { font-size: 30px; margin-bottom: 8px; }
+.outcome-item .o-title {
+  font-size: 13px; font-weight: 800; color: #fff;
+  margin-bottom: 4px;
+}
+.outcome-item .o-desc {
+  font-size: 11px; color: rgba(255,255,255,0.45);
+  line-height: 1.5;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: #0f0c1e;
+  border-radius: 0 0 28px 28px;
+  padding: 18px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-brand {
+  font-family: 'Baloo 2', cursive;
+  font-size: 15px; font-weight: 700;
+  color: rgba(255,255,255,0.35);
+}
+.footer-brand span { color: #A78BFA; }
+.footer-info {
+  font-size: 11px; color: rgba(255,255,255,0.25);
+}
+.footer-cta {
+  background: linear-gradient(135deg, #7B2FBE, #A78BFA);
+  color: #fff;
+  font-size: 11px; font-weight: 800;
+  padding: 8px 18px; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-glow"></div>
+    <div class="header-glow2"></div>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">🐱</div>
+        <div class="brand-name">АРИ МУУР <span>| Бясалгал</span></div>
+      </div>
+      <div class="lesson-count">✦ 10 хичээл</div>
+    </div>
+    <div class="header-title">
+      <h1>БИ ХЭН <span>БЭ?</span></h1>
+      <div class="subtitle">Өөрийгөө ойлгох · хайрлах · өөрийнхөөрөө байх</div>
+      <div class="header-pills">
+        <div class="pill gold">10–13 нас</div>
+        <div class="pill">🧠 Сэтгэлийн боловсрол</div>
+        <div class="pill">🧘 Бясалгал</div>
+        <div class="pill">✍️ Дасгал ажил</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="intro-strip">
+    <div class="stat">
+      <div class="num">10</div>
+      <div class="lbl">Хичээл</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="num">6</div>
+      <div class="lbl">Сэдэв</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="num">60+</div>
+      <div class="lbl">Дасгал</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="num">∞</div>
+      <div class="lbl">Өсөлт</div>
+    </div>
+  </div>
+
+  <!-- LESSONS -->
+  <div class="lessons">
+    <div class="lessons-header">Хичээлийн цуврал</div>
+
+    <!-- L1 -->
+    <div class="lesson-card l1">
+      <div class="lesson-num-block"><div class="num">01</div><div class="week">1-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🪞</div>
+        <div class="lesson-info">
+          <h3>Өөрийнхөө толийг харах</h3>
+          <p>Би хэн бэ? Миний онцлог юу вэ? Өөрийгөө анх удаа жинхэнэ харах.</p>
+          <div class="lesson-tags">
+            <span class="tag">Өөрийгөө таних</span>
+            <span class="tag">Танилцах</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-right">
+        <div class="activity-icon">📔</div>
+        <div class="lesson-activity">Дэвтэр дасгал</div>
+      </div>
+    </div>
+
+    <!-- L2 -->
+    <div class="lesson-card l2">
+      <div class="lesson-num-block"><div class="num">02</div><div class="week">2-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">❤️</div>
+        <div class="lesson-info">
+          <h3>Сэтгэл мэдрэмжийн газрын зураг</h3>
+          <p>Баяр, гуниг, уур, айдас — бүгдийг нэрлэж, ойлгож сур.</p>
+          <div class="lesson-tags">
+            <span class="tag">Сэтгэл мэдрэмж</span>
+            <span class="tag">Нэрлэх</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-right">
+        <div class="activity-icon">🎨</div>
+        <div class="lesson-activity">Зураг дасгал</div>
+      </div>
+    </div>
+
+    <!-- L3 -->
+    <div class="lesson-card l3">
+      <div class="lesson-num-block"><div class="num">03</div><div class="week">3-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🌊</div>
+        <div class="lesson-info">
+          <h3>Мэдрэмжийг биедээ мэдрэх</h3>
+          <p>Уур хаана байдаг вэ? Баяр хаана мэдрэгддэг вэ? Биеэ сонсоод сур.</p>
+          <div class="lesson-tags">
+            <span class="tag">Сэтгэл мэдрэмж</span>
+            <span class="tag">Бясалгал</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-right">
+        <div class="activity-icon">🧘</div>
+        <div class="lesson-activity">Бясалгал</div>
+      </div>
+    </div>
+
+    <!-- L4 -->
+    <div class="lesson-card l4">
+      <div class="lesson-num-block"><div class="num">04</div><div class="week">4-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🪴</div>
+        <div class="lesson-info">
+          <h3>Биеэ хайрлах нь юу вэ?</h3>
+          <p>Self-care гэдэг нь бусдад таалагдах биш — өөрийгөө жинхэнэ тэжээх явдал.</p>
+          <div class="lesson-tags">
+            <span class="tag">Self-care</span>
+            <span class="tag">Хайр</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-right">
+        <div class="activity-icon">💌</div>
+        <div class="lesson-activity">Захидал дасгал</div>
+      </div>
+    </div>
+
+    <!-- L5 -->
+    <div class="lesson-card l5">
+      <div class="lesson-num-block"><div class="num">05</div><div class="week">5-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🌱</div>
+        <div class="lesson-info">
+          <h3>Өөрийгөө хайрласан нэг өдөр</h3>
+          <p>Бие, сэтгэл, оюун ухааныг маань тэжээдэг өдрийн дэглэмийг хамтдаа бүтээнэ.</p>
+          <div class="lesson-tags">
+            <span class="tag">Self-care</span>
+            <span class="tag">Дадал</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-right">
+        <div class="activity-icon">📅</div>
+        <div class="lesson-activity">Төлөвлөгөө</div>
+      </div>
+    </div>
+
+    <!-- L6 -->
+    <div class="lesson-card l6">
+      <div class="lesson-num-block"><div class="num">06</div><div class="week">6-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🌀</div>
+        <div class="lesson-info">
+          <h3>Алдаа бол дайсан биш, найз</h3>
+          <p>Алдаагаа хүлээн зөвшөөрч, өөрийгөө буруутгахгүйгээр сурах чадвар.</p>
+          <div class="lesson-tags">
+            <span class="tag">Алдаа хүлээх</span>
+            <span class="tag">Өсөлт</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-right">
+        <div class="activity-icon">✍️</div>
+        <div class="lesson-activity">Бичих дасгал</div>
+      </div>
+    </div>
+
+    <!-- L7 -->
+    <div class="lesson-card l7">
+      <div class="lesson-num-block"><div class="num">07</div><div class="week">7-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🛡️</div>
+        <div class="lesson-info">
+          <h3>Миний хил хязгаар</h3>
+          <p>"Үгүй" гэж хэлэх нь хайрт биш — өөрийгөө хамгаалах хамгийн зоримог үйлдэл.</p>
+          <div class="lesson-tags">
+            <span class="tag">Хил хязгаар</span>
+            <span class="tag">Зориг</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-right">
+        <div class="activity-icon">🎭</div>
+        <div class="lesson-activity">Дүрд тоглох</div>
+      </div>
+    </div>
+
+    <!-- L8 -->
+    <div class="lesson-card l8">
+      <div class="lesson-num-block"><div class="num">08</div><div class="week">8-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🤝</div>
+        <div class="lesson-info">
+          <h3>Жинхэнэ найрамдал</h3>
+          <p>Жинхэнэ найз хэн вэ? Харилцаандаа хэрхэн өөрийгөө хадгалах вэ?</p>
+          <div class="lesson-tags">
+            <span class="tag">Найрамдал</span>
+            <span class="tag">Харилцаа</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-right">
+        <div class="activity-icon">💬</div>
+        <div class="lesson-activity">Бүлгийн дасгал</div>
+      </div>
+    </div>
+
+    <!-- L9 -->
+    <div class="lesson-card l9">
+      <div class="lesson-num-block"><div class="num">09</div><div class="week">9-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">🌍</div>
+        <div class="lesson-info">
+          <h3>Өөрийнхөөрөө байх нь зориг</h3>
+          <p>Бусдын нүдэнд таалагдахын тулд өөрийгөө өөрчлөхгүй байх — энэ л жинхэнэ эрх чөлөө.</p>
+          <div class="lesson-tags">
+            <span class="tag">Өөрийнхөөрөө</span>
+            <span class="tag">Зориг</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-right">
+        <div class="activity-icon">🎤</div>
+        <div class="lesson-activity">Илтгэл</div>
+      </div>
+    </div>
+
+    <!-- L10 -->
+    <div class="lesson-card l10">
+      <div class="lesson-num-block"><div class="num">10</div><div class="week">10-р долоо</div></div>
+      <div class="lesson-body">
+        <div class="lesson-icon">⭐</div>
+        <div class="lesson-info">
+          <h3>Миний амлалт — Өөртөө</h3>
+          <p>10 хичээлийн замналаа дүгнэж, ирээдүйн өөртөөгөө захидал бичнэ. Шинэ эхлэл.</p>
+          <div class="lesson-tags">
+            <span class="tag">Дүгнэлт</span>
+            <span class="tag">Амлалт</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-right">
+        <div class="activity-icon">🏅</div>
+        <div class="lesson-activity">Баярын арга хэмжээ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTCOMES -->
+  <div class="outcome">
+    <div class="outcome-item">
+      <div class="o-icon">🧠</div>
+      <div class="o-title">Өөрийгөө таних</div>
+      <div class="o-desc">Сэтгэл мэдрэмж, давуу тал, үнэт зүйлсээ ойлгоно</div>
+    </div>
+    <div class="outcome-item">
+      <div class="o-icon">💛</div>
+      <div class="o-title">Өөрийгөө хайрлах</div>
+      <div class="o-desc">Алдаатай байсан ч өөрийгөө хүлээн зөвшөөрнө</div>
+    </div>
+    <div class="outcome-item">
+      <div class="o-icon">🦋</div>
+      <div class="o-title">Өөрийнхөөрөө байх</div>
+      <div class="o-desc">Бусдын нүдэнд биш, өөрийн замаар явна</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">АРИ МУУР <span>| Англи хэл & Бясалгал</span></div>
+    <div class="footer-info">Баруун 4 зам · Жэм палас · 7 давхар</div>
+    <div class="footer-cta">Элсэх ↗</div>
+  </div>
+
+</div>
+</body>
+</html>

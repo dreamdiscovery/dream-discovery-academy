@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нойр & REM — Тархины шөнийн аялал</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: #080c1e;
+  font-family: 'Nunito', sans-serif;
+  display: flex; justify-content: center;
+  padding: 40px 16px;
+  min-height: 100vh;
+}
+
+/* Animated stars */
+body::before {
+  content: '⭐';
+  position: fixed;
+  font-size: 6px;
+  top: 5%; left: 10%;
+  opacity: 0.4;
+  animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity:0.2; transform:scale(1); }
+  50% { opacity:0.8; transform:scale(1.3); }
+}
+
+.poster { width: 680px; }
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(160deg, #050918 0%, #0d1b4b 50%, #1a0a3e 100%);
+  border-radius: 28px 28px 0 0;
+  padding: 44px 44px 36px;
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.stars-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 20%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(2px 2px at 50% 10%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(2px 2px at 85% 85%, rgba(255,255,255,0.4) 0%, transparent 100%);
+}
+.moon-glow {
+  position: absolute; top: -60px; right: 30px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(167,139,250,0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glow 4s ease-in-out infinite;
+}
+@keyframes glow {
+  0%,100% { opacity:0.6; transform:scale(1); }
+  50% { opacity:1; transform:scale(1.1); }
+}
+.header-top {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px; position: relative; z-index: 1;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #4338ca, #7c3aed);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.brand-name { font-family:'Baloo 2',cursive; font-size:14px; font-weight:700; color:rgba(255,255,255,0.5); }
+.brand-name span { color:#A78BFA; }
+.lesson-tag {
+  background: rgba(167,139,250,0.15);
+  border: 1px solid rgba(167,139,250,0.3);
+  border-radius: 20px; padding: 6px 16px;
+  font-size: 12px; font-weight: 800; color: #A78BFA;
+  text-transform: uppercase; letter-spacing: 1.5px;
+}
+.header-content { position: relative; z-index: 1; }
+.header-emoji { font-size: 52px; margin-bottom: 12px; display: block;
+  animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.header h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 46px; font-weight: 800; color: #fff;
+  line-height: 1.1; margin-bottom: 8px;
+}
+.header h1 span {
+  background: linear-gradient(90deg, #A78BFA, #67E8F9);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.header-sub { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 20px; }
+.header-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px; padding: 5px 14px;
+  font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.65);
+}
+.pill.purple { background: rgba(167,139,250,0.15); border-color: rgba(167,139,250,0.3); color: #A78BFA; }
+
+/* ── WHY SLEEP ── */
+.why-section {
+  background: #0d1130;
+  padding: 24px 44px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.why-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.why-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px; padding: 16px 14px; text-align: center;
+}
+.why-card .w-icon { font-size: 28px; margin-bottom: 8px; }
+.why-card .w-title { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.why-card .w-desc { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.5; }
+
+/* ── SLEEP STAGES ── */
+.stages-section {
+  background: #fff;
+  padding: 32px 44px;
+}
+.sec-title {
+  font-size: 11px; font-weight: 800;
+  color: #4338ca; text-transform: uppercase;
+  letter-spacing: 2px; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-title::after { content:''; flex:1; height:1px; background:#ede9fe; }
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 0;
+}
+.timeline::before {
+  content:'';
+  position: absolute;
+  left: 11px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #4338ca, #0891b2, #059669, #A78BFA);
+  border-radius: 2px;
+}
+.stage-item {
+  position: relative;
+  margin-bottom: 16px;
+  padding-left: 20px;
+}
+.stage-item:last-child { margin-bottom: 0; }
+.stage-dot {
+  position: absolute;
+  left: -22px; top: 14px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px;
+}
+.stage-card {
+  background: #fafafa;
+  border-radius: 18px;
+  border: 1.5px solid #f0ecff;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+.stage-card:hover { transform: translateX(4px); }
+.stage-header {
+  display: flex; align-items: center;
+  gap: 14px; padding: 16px 18px;
+}
+.stage-num {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.stage-title-group { flex: 1; }
+.stage-title-group h3 { font-size: 15px; font-weight: 800; color: #1a1a2e; margin-bottom: 2px; }
+.stage-title-group .en { font-size: 11px; font-weight: 700; color: #aaa; }
+.stage-duration {
+  font-size: 11px; font-weight: 800;
+  padding: 4px 10px; border-radius: 10px;
+  flex-shrink: 0;
+}
+.stage-body { padding: 0 18px 16px; }
+.stage-body p { font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 10px; }
+.stage-facts { display: flex; gap: 8px; flex-wrap: wrap; }
+.fact-pill {
+  font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 10px;
+  display: flex; align-items: center; gap: 4px;
+}
+
+/* ── REM SPOTLIGHT ── */
+.rem-section {
+  background: linear-gradient(135deg, #0d0525, #1a0a3e, #0d1b4b);
+  padding: 32px 44px;
+  position: relative; overflow: hidden;
+}
+.rem-section::before {
+  content: 'REM';
+  position: absolute; right: -20px; top: -20px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 120px; font-weight: 800;
+  color: rgba(167,139,250,0.05);
+  line-height: 1;
+}
+.rem-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 28px; font-weight: 800; color: #fff;
+  margin-bottom: 6px;
+}
+.rem-title span { color: #A78BFA; }
+.rem-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
+
+.rem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.rem-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(167,139,250,0.2);
+  border-radius: 16px; padding: 18px 16px;
+}
+.rem-card .rc-icon { font-size: 28px; margin-bottom: 8px; }
+.rem-card .rc-title { font-size: 14px; font-weight: 800; color: #A78BFA; margin-bottom: 6px; }
+.rem-card .rc-desc { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+.rem-flow {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px; padding: 18px 20px;
+}
+.rem-flow .rf-title { font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+.flow-steps {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.flow-step {
+  background: rgba(167,139,250,0.15);
+  border: 1px solid rgba(167,139,250,0.25);
+  border-radius: 10px; padding: 6px 12px;
+  font-size: 12px; font-weight: 700; color: #C4B5FD;
+}
+.flow-arrow { color: rgba(255,255,255,0.2); font-size: 16px; }
+
+/* ── HOURS NEEDED ── */
+.hours-section {
+  background: #fff;
+  padding: 24px 44px;
+  border-bottom: 2px solid #f0ecff;
+}
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.hours-card {
+  background: #fafafa;
+  border-radius: 16px;
+  border: 1.5px solid #f0ecff;
+  padding: 16px 14px; text-align: center;
+}
+.hours-card .age { font-size: 12px; font-weight: 800; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.hours-card .hrs {
+  font-family: 'Baloo 2', cursive;
+  font-size: 32px; font-weight: 800;
+  line-height: 1; margin-bottom: 4px;
+}
+.hours-card .hrs-label { font-size: 11px; color: #aaa; }
+.hours-card .sleep-bar { height: 6px; background: #f0ecff; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+.hours-card .sleep-fill { height: 100%; border-radius: 3px; }
+
+/* ── DANGER SIGNS ── */
+.danger-section {
+  background: linear-gradient(135deg, #1a0505, #2d0a0a);
+  padding: 24px 44px;
+}
+.danger-title { font-size: 11px; font-weight: 800; color: #F87171; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.danger-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.danger-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(248,113,113,0.15);
+  border-radius: 14px; padding: 14px 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.danger-item .d-icon { font-size: 22px; flex-shrink: 0; }
+.danger-item .d-title { font-size: 13px; font-weight: 800; color: #F87171; margin-bottom: 3px; }
+.danger-item .d-desc { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.4; }
+
+/* ── TIPS ── */
+.tips-section {
+  background: #fff;
+  padding: 28px 44px;
+}
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tip-card {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: #fafafa;
+  border-radius: 14px;
+  border: 1.5px solid #f0ecff;
+  padding: 14px 16px;
+  transition: transform 0.2s;
+}
+.tip-card:hover { transform: translateY(-2px); }
+.tip-icon { font-size: 24px; flex-shrink: 0; }
+.tip-info h4 { font-size: 13px; font-weight: 800; color: #1a1a2e; margin-bottom: 4px; }
+.tip-info p { font-size: 12px; color: #999; line-height: 1.5; }
+
+/* ── CHILD EXPLAIN ── */
+.explain-section {
+  background: linear-gradient(135deg, #0d1130, #0d0525);
+  padding: 28px 44px;
+}
+.explain-box {
+  background: rgba(167,139,250,0.1);
+  border: 1px solid rgba(167,139,250,0.25);
+  border-radius: 20px; padding: 24px;
+}
+.explain-box .e-tag { font-size: 11px; font-weight: 800; color: #A78BFA; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+.explain-box .e-text {
+  font-size: 15px; color: rgba(255,255,255,0.85);
+  line-height: 1.8; font-style: italic;
+}
+.explain-box .e-text strong { color: #A78BFA; font-style: normal; }
+.explain-box .e-text em { color: #67E8F9; font-style: normal; }
+
+/* ── FOOTER ── */
+.footer {
+  background: #050712;
+  border-radius: 0 0 28px 28px;
+  padding: 18px 44px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-brand { font-family:'Baloo 2',cursive; font-size:15px; font-weight:700; color:rgba(255,255,255,0.3); }
+.footer-brand span { color:#A78BFA; }
+.footer-info { font-size:11px; color:rgba(255,255,255,0.2); }
+.footer-cta { background:linear-gradient(135deg,#4338ca,#7c3aed); color:#fff; font-size:11px; font-weight:800; padding:8px 18px; border-radius:20px; text-transform:uppercase; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="stars-bg"></div>
+    <div class="moon-glow"></div>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">🎯</div>
+        <div class="brand-name">DREAM DISCOVERY <span>ACADEMY</span></div>
+      </div>
+      <div class="lesson-tag">Төвлөрөл цуврал · Хичээл 8</div>
+    </div>
+    <div class="header-content">
+      <span class="header-emoji">🌙</span>
+      <h1>НОЙР &<br><span>REM</span></h1>
+      <p class="header-sub">Тархины шөнийн нууц аялал — нойр бол зүгээр амрах биш,<br>тархи хамгийн идэвхтэй ажилладаг цаг</p>
+      <div class="header-pills">
+        <div class="pill purple">10–13 нас</div>
+        <div class="pill">🧠 Нейрошинжлэх ухаан</div>
+        <div class="pill">💤 4 үе шат</div>
+        <div class="pill">✨ REM тайлбар</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY SLEEP -->
+  <div class="why-section">
+    <div class="sec-title" style="color:#A78BFA">Нойр яагаад чухал вэ?
+      <span style="flex:1;height:1px;background:rgba(255,255,255,0.07);display:block"></span>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="w-icon">🧠</div>
+        <div class="w-title">Санах ой бэхдэнэ</div>
+        <div class="w-desc">Өдрийн туршид сурсан зүйл нойрны үед урт хугацааны санах ойд шилждэг</div>
+      </div>
+      <div class="why-card">
+        <div class="w-icon">🌱</div>
+        <div class="w-title">Тархи цэвэрлэгдэнэ</div>
+        <div class="w-desc">Глимфатик систем идэвхжиж тархины хортой бодисыг зайлуулдаг</div>
+      </div>
+      <div class="why-card">
+        <div class="w-icon">💪</div>
+        <div class="w-title">Бие сэргэнэ</div>
+        <div class="w-desc">Өсөлтийн гормон ялгарч, дархлаа бэхжиж, булчин засагдана</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLEEP STAGES -->
+  <div class="stages-section">
+    <div class="sec-title">Нойрны 4 үе шат — нэг шөнө 4-6 удаа давтагдана</div>
+
+    <div class="timeline">
+
+      <div class="stage-item">
+        <div class="stage-dot" style="background:#FBBF24;box-shadow-color:#FBBF24"></div>
+        <div class="stage-card" style="border-color:#fef9c3">
+          <div class="stage-header">
+            <div class="stage-num" style="background:#fefce8">😪</div>
+            <div class="stage-title-group">
+              <h3>N1 — Унтаж эхлэх</h3>
+              <div class="en">Light Sleep Onset</div>
+            </div>
+            <div class="stage-duration" style="background:#fefce8;color:#b45309">1–7 минут</div>
+          </div>
+          <div class="stage-body">
+            <p>Бие сулардаг, амьсгал удааширна. Тархи alpha долгионоос theta долгион руу шилждэг. Заримдаа "унаж байгаа мэт" мэдрэмж гардаг — энэ нь hypnic jerk гэдэг, хэвийн үзэгдэл.</p>
+            <div class="stage-facts">
+              <div class="fact-pill" style="background:#fefce8;color:#b45309">🌡️ Биеийн дулаан буурна</div>
+              <div class="fact-pill" style="background:#fefce8;color:#b45309">💓 Зүрх удааширна</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-item">
+        <div class="stage-dot" style="background:#60A5FA"></div>
+        <div class="stage-card" style="border-color:#dbeafe">
+          <div class="stage-header">
+            <div class="stage-num" style="background:#eff6ff">😴</div>
+            <div class="stage-title-group">
+              <h3>N2 — Хөнгөн нойр</h3>
+              <div class="en">Light NREM Sleep</div>
+            </div>
+            <div class="stage-duration" style="background:#eff6ff;color:#1d4ed8">10–25 минут</div>
+          </div>
+          <div class="stage-body">
+            <p>Тархинд "sleep spindles" буюу мэдрэлийн богино давалгаа гарч шинэ мэдлэгийг урт хугацааны санах ойд <strong style="color:#1d4ed8">шилжүүлж эхэлнэ</strong>. Нийт нойрны 50% энэ үе шат байдаг.</p>
+            <div class="stage-facts">
+              <div class="fact-pill" style="background:#eff6ff;color:#1d4ed8">🧠 Sleep spindles</div>
+              <div class="fact-pill" style="background:#eff6ff;color:#1d4ed8">📚 Мэдлэг шилждэг</div>
+              <div class="fact-pill" style="background:#eff6ff;color:#1d4ed8">50% нийт нойр</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-item">
+        <div class="stage-dot" style="background:#34D399"></div>
+        <div class="stage-card" style="border-color:#d1fae5">
+          <div class="stage-header">
+            <div class="stage-num" style="background:#ecfdf5">🌿</div>
+            <div class="stage-title-group">
+              <h3>N3 — Гүн нойр</h3>
+              <div class="en">Deep Slow-Wave Sleep</div>
+            </div>
+            <div class="stage-duration" style="background:#ecfdf5;color:#059669">20–40 минут</div>
+          </div>
+          <div class="stage-body">
+            <p>Хамгийн чухал үе! <strong style="color:#059669">Глимфатик систем</strong> идэвхжиж тархины хортой бодисыг угааж зайлуулдаг. Өсөлтийн гормон ялгарна. Дархлаа хамгийн хүчтэй болдог. Энд сэрэхэд хамгийн хэцүү.</p>
+            <div class="stage-facts">
+              <div class="fact-pill" style="background:#ecfdf5;color:#059669">🧹 Тархи цэвэрлэгдэнэ</div>
+              <div class="fact-pill" style="background:#ecfdf5;color:#059669">📈 Өсөлтийн гормон</div>
+              <div class="fact-pill" style="background:#ecfdf5;color:#059669">🛡️ Дархлаа бэхдэнэ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-item">
+        <div class="stage-dot" style="background:#A78BFA"></div>
+        <div class="stage-card" style="border-color:#ede9fe;background:linear-gradient(135deg,#faf5ff,#fff)">
+          <div class="stage-header">
+            <div class="stage-num" style="background:#ede9fe">✨</div>
+            <div class="stage-title-group">
+              <h3>REM — Зүүд зүүдлэх үе</h3>
+              <div class="en">Rapid Eye Movement</div>
+            </div>
+            <div class="stage-duration" style="background:#ede9fe;color:#7c3aed">10–60 минут</div>
+          </div>
+          <div class="stage-body">
+            <p>Нүд хурдан хөдөлдөг. Тархи <strong style="color:#7c3aed">бараг сэрүүн байгаа мэт</strong> идэвхтэй ажиллана. Зүүд зүүдэлдэг. Мэдрэмж боловсруулагддаг. Бүтээлч санаа гардаг. Шөнийн эцэс рүү ойртох тусам урт болдог.</p>
+            <div class="stage-facts">
+              <div class="fact-pill" style="background:#ede9fe;color:#7c3aed">👁️ Нүд хөдөлнө</div>
+              <div class="fact-pill" style="background:#ede9fe;color:#7c3aed">🎨 Бүтээлч байдал</div>
+              <div class="fact-pill" style="background:#ede9fe;color:#7c3aed">😊 Сэтгэл боловсруулна</div>
+              <div class="fact-pill" style="background:#ede9fe;color:#7c3aed">🧩 Зүүд зүүдэлнэ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- REM SPOTLIGHT -->
+  <div class="rem-section">
+    <div class="rem-title">REM — <span>Тархины суперцаг</span></div>
+    <div class="rem-sub">Rapid Eye Movement · 90 минутын дараа эхэлдэг · шөнийн эцэс рүү урт болдог</div>
+    <div class="rem-grid">
+      <div class="rem-card">
+        <div class="rc-icon">🎨</div>
+        <div class="rc-title">Бүтээлч байдал</div>
+        <div class="rc-desc">REM үед тархи огт хамааралгүй зүйлсийг холбодог. Тийм учраас олон шинэ санаа нойрны дараа гардаг. Эйнштейн, Эдисон нойрны дараа нээлт хийдэг байсан!</div>
+      </div>
+      <div class="rem-card">
+        <div class="rc-icon">😊</div>
+        <div class="rc-title">Сэтгэл мэдрэмж</div>
+        <div class="rc-desc">Өдрийн хэцүү мэдрэмжийг REM боловсруулдаг. Тийм учраас нойр дутахад уурлаж, сэтгэл хурцаар хэлбэлздэг. "Нойр соривол сэтгэл тогтворжино."</div>
+      </div>
+      <div class="rem-card">
+        <div class="rc-icon">📚</div>
+        <div class="rc-title">Санах ой бэхдэнэ</div>
+        <div class="rc-desc">Шалгалтын өмнө дараа нойрлох нь давтан унших гэхээс илүү үр дүнтэй! REM сурсан зүйлийг тархинд "хатааж" бэхжүүлдэг.</div>
+      </div>
+      <div class="rem-card">
+        <div class="rc-icon">🧩</div>
+        <div class="rc-title">Асуудал шийддэг</div>
+        <div class="rc-desc">Хэцүү асуудалтай унтахад REM үед тархи шийдлийг хайдаг. "Нойр соривол арга гарна" гэдэг үг шинжлэх ухааны үндэстэй!</div>
+      </div>
+    </div>
+    <div class="rem-flow">
+      <div class="rf-title">REM-ийн замнал шөнийн туршид</div>
+      <div class="flow-steps">
+        <div class="flow-step">N1→N2→N3→REM<br><span style="font-size:10px;opacity:0.6">1-р цикл: 10 мин REM</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">N2→N3→REM<br><span style="font-size:10px;opacity:0.6">2-р цикл: 20 мин REM</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">N2→REM<br><span style="font-size:10px;opacity:0.6">3-р цикл: 40 мин REM</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">REM<br><span style="font-size:10px;opacity:0.6">4-р цикл: 60 мин REM</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOURS -->
+  <div class="hours-section">
+    <div class="sec-title">Хэдэн цаг нойр хэрэгтэй вэ?</div>
+    <div class="hours-grid">
+      <div class="hours-card">
+        <div class="age">6–12 нас</div>
+        <div class="hrs" style="color:#059669">9–12</div>
+        <div class="hrs-label">цаг / шөнө</div>
+        <div class="sleep-bar"><div class="sleep-fill" style="width:95%;background:linear-gradient(90deg,#059669,#34D399)"></div></div>
+      </div>
+      <div class="hours-card">
+        <div class="age">13–18 нас</div>
+        <div class="hrs" style="color:#1d4ed8">8–10</div>
+        <div class="hrs-label">цаг / шөнө</div>
+        <div class="sleep-bar"><div class="sleep-fill" style="width:80%;background:linear-gradient(90deg,#1d4ed8,#60A5FA)"></div></div>
+      </div>
+      <div class="hours-card">
+        <div class="age">Насанд хүрэгч</div>
+        <div class="hrs" style="color:#7c3aed">7–9</div>
+        <div class="hrs-label">цаг / шөнө</div>
+        <div class="sleep-bar"><div class="sleep-fill" style="width:70%;background:linear-gradient(90deg,#7c3aed,#A78BFA)"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DANGER -->
+  <div class="danger-section">
+    <div class="danger-title">⚠️ Нойр дутахад юу болдог вэ?</div>
+    <div class="danger-grid">
+      <div class="danger-item">
+        <div class="d-icon">🎯</div>
+        <div>
+          <div class="d-title">Анхаарал 40% буурна</div>
+          <div class="d-desc">6 цагаас бага унтахад тархи бүтэн согтуу хүний хэмжээнд ажиллана</div>
+        </div>
+      </div>
+      <div class="danger-item">
+        <div class="d-icon">🧠</div>
+        <div>
+          <div class="d-title">IQ 5-8 оноо буурна</div>
+          <div class="d-desc">2 шөнө дараалан нойр дутахад тархины гүйцэтгэл мэдэгдэхүйц буурдаг</div>
+        </div>
+      </div>
+      <div class="danger-item">
+        <div class="d-icon">😤</div>
+        <div>
+          <div class="d-title">Сэтгэл хурцаар хэлбэлзнэ</div>
+          <div class="d-desc">REM дутахад амигдала 60% илүү хариу үйлдэл хийж уурлах нэмэгдэнэ</div>
+        </div>
+      </div>
+      <div class="danger-item">
+        <div class="d-icon">🛡️</div>
+        <div>
+          <div class="d-title">Дархлаа суларна</div>
+          <div class="d-desc">Гүн нойр дутахад өвчинтэй тэмцэх эс 70% хүртэл буурдаг</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-section">
+    <div class="sec-title">🌙 Сайн нойрны 6 зөвлөгөө</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">⏰</div>
+        <div class="tip-info">
+          <h4>Тогтмол цагт унт</h4>
+          <p>Ажлын өдөр ч, амралтын өдөр ч нэг цагт унт. Биологийн цаг тогтворжино.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📵</div>
+        <div class="tip-info">
+          <h4>Унтахын 1 цагт утас тавь</h4>
+          <p>Дэлгэцний цэнхэр гэрэл мелатонин (нойрны гормон) ялгаруулахыг 3 цагаар хойшлуулдаг.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌡️</div>
+        <div class="tip-info">
+          <h4>Өрөөгөө сэрүүн байлга</h4>
+          <p>18-20°C хамгийн тохиромжтой. Биеийн дулаан буурахад нойр гүнзгийрдэг.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌙</div>
+        <div class="tip-info">
+          <h4>Харанхуй орчин</h4>
+          <p>Гэрэл байхад мелатонин ялгарахгүй. Бүрхэвч, харанхуй унтлагын өрөө чухал.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📔</div>
+        <div class="tip-info">
+          <h4>Унтахын өмнө бич</h4>
+          <p>Маргаашийн санаа зовнилоо дэвтэрт бичвэл тархи "хадгалсан" гэж ойлгож тайвширдаг.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🧘</div>
+        <div class="tip-info">
+          <h4>4-7-8 амьсгалын дасгал</h4>
+          <p>4 секунд ор, 7 секунд барь, 8 секунд гар. Парасимпатик системийг идэвхжүүлнэ.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHILD EXPLAIN -->
+  <div class="explain-section">
+    <div class="explain-box">
+      <div class="e-tag">🌙 Хүүхдэд ингэж тайлбарла</div>
+      <div class="e-text">
+        "Нойр бол тархины <strong>үдийн хоол</strong> шиг юм. Өдрийн туршид тархи маш их ажилладаг — суралцаж, бодож, мэдэрч байдаг. Шөнийн нойрны үед тархи сурсан бүхнээ <strong>дэвтэртээ бичиж, цэгцэлж</strong>, маргаашид бэлддэг. REM үед тархи <em>тоглодог</em> — зүүд зүүдэлж, бүтээлч болж, мэдрэмжүүдийг цэгцэлдэг. Тийм учраас нойр бол <strong>цаг алдах биш — хамгийн чухал суралцах цаг</strong> юм!"
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">DREAM DISCOVERY <span>ACADEMY</span></div>
+    <div class="footer-info">Баруун 4 зам · Жэм палас · 7 давхар</div>
+    <div class="footer-cta">Элсэх ↗</div>
+  </div>
+
+</div>
+</body>
+</html>
