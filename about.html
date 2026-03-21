@@ -3,58 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dream Discovery Academy — About</title>
+<title>Dream Discovery Academy — Элсэлт</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+:root {
+  --primary: #6C3FC5;
+  --primary-light: #9B6FE8;
+  --accent: #FF6B6B;
+  --gold: #FFD166;
+  --mint: #06D6A0;
+  --sky: #4CC9F0;
+  --bg: #0D0B1E;
+  --card: #1A1635;
+  --border: rgba(255,255,255,0.07);
+  --text: #F0EEFF;
+  --muted: rgba(240,238,255,0.45);
+}
 * { margin:0; padding:0; box-sizing:border-box; }
-
 body {
+  background: var(--bg);
+  color: var(--text);
   font-family: 'Nunito', sans-serif;
-  background: #0D0B1E;
-  color: #F0EEFF;
   min-height: 100vh;
 }
 
-/* LANGUAGE TOGGLE */
+/* LANG TOGGLE */
 .lang-toggle {
-  position: fixed;
-  top: 24px; right: 24px;
-  z-index: 100;
-  display: flex;
-  background: rgba(255,255,255,0.08);
+  position: fixed; top: 16px; right: 16px; z-index: 100;
+  display: flex; background: rgba(255,255,255,0.08);
   border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 30px;
-  padding: 4px;
-  gap: 4px;
+  border-radius: 30px; padding: 4px; gap: 4px;
 }
 .lang-btn {
-  padding: 8px 18px;
-  border-radius: 24px;
-  font-size: 13px; font-weight: 800;
-  cursor: pointer;
-  border: none;
-  background: transparent;
-  color: rgba(255,255,255,0.45);
+  padding: 7px 16px; border-radius: 24px;
+  font-size: 12px; font-weight: 800;
+  cursor: pointer; border: none;
+  background: transparent; color: var(--muted);
   transition: all 0.25s;
 }
 .lang-btn.active {
-  background: linear-gradient(135deg, #6C3FC5, #4CC9F0);
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(108,63,197,0.4);
+  background: linear-gradient(135deg, var(--primary), var(--sky));
+  color: #fff; box-shadow: 0 4px 16px rgba(108,63,197,0.4);
 }
 
 /* HERO */
 .hero {
-  padding: 100px 60px 80px;
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
-  position: relative;
+  padding: 80px 24px 60px;
+  max-width: 860px; margin: 0 auto;
+  text-align: center; position: relative;
 }
 .hero::before {
   content: '';
-  position: absolute;
-  top: 0; left: 50%;
+  position: absolute; top: 0; left: 50%;
   transform: translateX(-50%);
   width: 600px; height: 400px;
   background: radial-gradient(ellipse, rgba(108,63,197,0.18) 0%, transparent 70%);
@@ -62,274 +62,251 @@ body {
 }
 .hero-logo {
   width: 80px; height: 80px;
-  background: linear-gradient(135deg, #6C3FC5, #4CC9F0);
+  background: linear-gradient(135deg, var(--primary), var(--sky));
   border-radius: 24px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 38px;
-  margin: 0 auto 24px;
+  font-size: 38px; margin: 0 auto 24px;
   box-shadow: 0 16px 48px rgba(108,63,197,0.4);
 }
 .hero-tag {
   display: inline-block;
   background: rgba(108,63,197,0.2);
   border: 1px solid rgba(108,63,197,0.4);
-  color: #A78BFA;
-  font-size: 12px; font-weight: 800;
+  color: #A78BFA; font-size: 12px; font-weight: 800;
   padding: 6px 18px; border-radius: 20px;
-  text-transform: uppercase; letter-spacing: 2px;
-  margin-bottom: 20px;
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;
 }
 .hero h1 {
   font-family: 'Baloo 2', cursive;
-  font-size: 52px; font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 16px;
+  font-size: 48px; font-weight: 800; color: #fff;
+  line-height: 1.1; margin-bottom: 16px;
 }
-.hero h1 .gold { color: #FFD166; }
+.hero h1 .gold { color: var(--gold); }
 .hero h1 .sky {
   background: linear-gradient(90deg, #A78BFA, #4CC9F0);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 .hero-lead {
-  font-size: 18px;
-  color: rgba(240,238,255,0.7);
-  line-height: 1.8;
-  max-width: 640px;
-  margin: 0 auto 40px;
+  font-size: 17px; color: var(--muted);
+  line-height: 1.8; max-width: 600px; margin: 0 auto 36px;
 }
 .hero-lead strong { color: #fff; }
 
+/* ENROLL BUTTONS */
+.enroll-section {
+  max-width: 560px; margin: 0 auto 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.enroll-btn {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 24px; border-radius: 18px;
+  text-decoration: none; transition: all 0.25s;
+  border: none; cursor: pointer; width: 100%;
+  font-family: 'Nunito', sans-serif;
+}
+.enroll-btn:hover { transform: translateY(-3px); }
+.enroll-btn.primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  box-shadow: 0 12px 36px rgba(108,63,197,0.4);
+}
+.enroll-btn.messenger {
+  background: linear-gradient(135deg, #0084ff, #00c6ff);
+  box-shadow: 0 12px 36px rgba(0,132,255,0.35);
+}
+.enroll-btn .btn-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.enroll-btn .btn-text { flex: 1; text-align: left; }
+.enroll-btn .btn-title { font-size: 16px; font-weight: 900; color: #fff; margin-bottom: 2px; }
+.enroll-btn .btn-sub { font-size: 12px; color: rgba(255,255,255,0.7); }
+.enroll-btn .btn-arrow { font-size: 20px; color: rgba(255,255,255,0.6); }
+
+/* STEPS */
+.steps-section {
+  max-width: 560px; margin: 0 auto 40px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 20px 24px;
+}
+.steps-title {
+  font-size: 11px; font-weight: 800; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px;
+  text-align: center;
+}
+.step-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.step-row:last-child { border-bottom: none; }
+.step-num {
+  width: 32px; height: 32px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Baloo 2', cursive; font-size: 15px; font-weight: 800;
+  color: #fff; flex-shrink: 0;
+}
+.step-text h4 { font-size: 14px; font-weight: 800; margin-bottom: 2px; }
+.step-text p { font-size: 12px; color: var(--muted); }
+
 /* MISSION */
 .mission {
-  max-width: 900px;
-  margin: 0 auto 80px;
-  padding: 0 60px;
+  max-width: 860px; margin: 0 auto 60px; padding: 0 24px;
 }
 .mission-box {
   background: linear-gradient(135deg, #1e1245, #1a2a5e);
-  border-radius: 28px;
-  border: 1px solid rgba(108,63,197,0.3);
-  padding: 48px 52px;
-  position: relative;
-  overflow: hidden;
+  border-radius: 28px; border: 1px solid rgba(108,63,197,0.3);
+  padding: 44px 48px; position: relative; overflow: hidden;
 }
 .mission-box::before {
   content: '"';
-  position: absolute;
-  top: -20px; left: 30px;
-  font-size: 180px;
-  color: rgba(255,255,255,0.03);
-  font-family: Georgia, serif;
-  line-height: 1;
+  position: absolute; top: -20px; left: 30px;
+  font-size: 180px; color: rgba(255,255,255,0.03);
+  font-family: Georgia, serif; line-height: 1;
 }
 .mission-box .m-tag {
-  font-size: 11px; font-weight: 800;
-  color: #A78BFA;
-  text-transform: uppercase; letter-spacing: 2px;
-  margin-bottom: 16px;
+  font-size: 11px; font-weight: 800; color: #A78BFA;
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px;
   display: flex; align-items: center; gap: 8px;
 }
-.mission-box .m-tag::before {
-  content: '';
-  width: 24px; height: 2px;
-  background: #A78BFA;
-  border-radius: 2px;
-}
+.mission-box .m-tag::before { content:''; width:24px; height:2px; background:#A78BFA; border-radius:2px; }
 .mission-box p {
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.8;
-  color: rgba(240,238,255,0.85);
+  font-size: 19px; font-weight: 600;
+  color: rgba(240,238,255,0.85); line-height: 1.8;
 }
 .mission-box p strong { color: #fff; }
-.mission-box p em {
-  font-style: normal;
-  color: #FFD166;
-}
+.mission-box p em { font-style: normal; color: var(--gold); }
 
 /* VALUES */
 .values {
-  max-width: 900px;
-  margin: 0 auto 80px;
-  padding: 0 60px;
+  max-width: 860px; margin: 0 auto 60px; padding: 0 24px;
 }
 .values h2 {
   font-family: 'Baloo 2', cursive;
   font-size: 28px; font-weight: 800;
-  margin-bottom: 28px;
-  text-align: center;
+  margin-bottom: 28px; text-align: center;
 }
-.values-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 16px;
-}
+.values-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
 .value-card {
-  background: #1A1635;
-  border-radius: 20px;
-  border: 1px solid rgba(255,255,255,0.07);
-  padding: 28px 22px;
+  background: var(--card); border-radius: 20px;
+  border: 1px solid var(--border); padding: 24px 20px;
   transition: transform 0.2s, box-shadow 0.2s;
 }
-.value-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.3);
-}
-.value-icon { font-size: 36px; margin-bottom: 14px; }
-.value-title {
-  font-family: 'Baloo 2', cursive;
-  font-size: 17px; font-weight: 700;
-  margin-bottom: 8px;
-}
-.value-desc { font-size: 13px; color: rgba(240,238,255,0.55); line-height: 1.65; }
+.value-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+.value-icon { font-size: 34px; margin-bottom: 12px; }
+.value-title { font-family:'Baloo 2',cursive; font-size:17px; font-weight:700; margin-bottom:8px; }
+.value-desc { font-size:13px; color:var(--muted); line-height:1.65; }
 .value-card.v1 { border-top: 3px solid #A78BFA; }
-.value-card.v2 { border-top: 3px solid #FFD166; }
-.value-card.v3 { border-top: 3px solid #06D6A0; }
-.value-card.v4 { border-top: 3px solid #4CC9F0; }
-.value-card.v5 { border-top: 3px solid #FF6B6B; }
+.value-card.v2 { border-top: 3px solid var(--gold); }
+.value-card.v3 { border-top: 3px solid var(--mint); }
+.value-card.v4 { border-top: 3px solid var(--sky); }
+.value-card.v5 { border-top: 3px solid var(--accent); }
 .value-card.v6 { border-top: 3px solid #FF9A71; }
+
+/* COURSES */
+.courses {
+  max-width: 860px; margin: 0 auto 60px; padding: 0 24px;
+}
+.courses h2 { font-family:'Baloo 2',cursive; font-size:28px; font-weight:800; margin-bottom:28px; text-align:center; }
+.courses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.course-card {
+  background: var(--card); border-radius: 18px;
+  border: 1px solid var(--border); padding: 20px;
+  display: flex; gap: 14px; align-items: flex-start;
+  transition: transform 0.2s;
+}
+.course-card:hover { transform: translateX(4px); }
+.course-icon {
+  font-size: 28px; flex-shrink: 0;
+  width: 52px; height: 52px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+.course-info h3 { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+.course-info p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.course-lessons {
+  font-size: 11px; font-weight: 800; margin-top: 8px;
+  padding: 3px 10px; border-radius: 10px; display: inline-block;
+}
 
 /* FOR WHOM */
 .forwhom {
-  max-width: 900px;
-  margin: 0 auto 80px;
-  padding: 0 60px;
+  max-width: 860px; margin: 0 auto 60px; padding: 0 24px;
 }
-.forwhom h2 {
-  font-family: 'Baloo 2', cursive;
-  font-size: 28px; font-weight: 800;
-  margin-bottom: 28px;
-  text-align: center;
-}
-.whom-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
+.forwhom h2 { font-family:'Baloo 2',cursive; font-size:28px; font-weight:800; margin-bottom:28px; text-align:center; }
+.whom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .whom-card {
-  background: #1A1635;
-  border-radius: 20px;
-  border: 1px solid rgba(255,255,255,0.07);
-  padding: 28px 24px;
-  display: flex; gap: 16px; align-items: flex-start;
+  background: var(--card); border-radius: 18px;
+  border: 1px solid var(--border); padding: 22px 20px;
+  display: flex; gap: 14px; align-items: flex-start;
 }
 .whom-icon {
-  font-size: 36px; flex-shrink: 0;
-  width: 60px; height: 60px;
-  border-radius: 18px;
-  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; flex-shrink: 0; width: 54px; height: 54px;
+  border-radius: 16px; display: flex; align-items: center; justify-content: center;
 }
-.whom-info h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
-.whom-info p { font-size: 13px; color: rgba(240,238,255,0.55); line-height: 1.6; }
+.whom-info h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+.whom-info p { font-size: 13px; color: var(--muted); line-height: 1.6; }
 
-/* WHAT WE OFFER */
-.offer {
-  max-width: 900px;
-  margin: 0 auto 80px;
-  padding: 0 60px;
-}
-.offer h2 {
-  font-family: 'Baloo 2', cursive;
-  font-size: 28px; font-weight: 800;
-  margin-bottom: 28px;
-  text-align: center;
-}
-.offer-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.offer-item {
-  display: flex; align-items: center; gap: 16px;
-  background: #1A1635;
-  border-radius: 16px;
-  border: 1px solid rgba(255,255,255,0.07);
-  padding: 18px 22px;
-}
-.offer-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.offer-item p { font-size: 14px; line-height: 1.5; color: rgba(240,238,255,0.8); }
-.offer-item p strong { color: #fff; }
-
-/* CTA */
-.cta {
-  max-width: 900px;
-  margin: 0 auto 100px;
-  padding: 0 60px;
-  text-align: center;
+/* CTA BOTTOM */
+.cta-bottom {
+  max-width: 860px; margin: 0 auto 60px; padding: 0 24px;
 }
 .cta-box {
   background: linear-gradient(135deg, #6C3FC5 0%, #4CC9F0 100%);
-  border-radius: 28px;
-  padding: 52px 48px;
-  position: relative;
-  overflow: hidden;
+  border-radius: 28px; padding: 48px 40px;
+  text-align: center; position: relative; overflow: hidden;
 }
 .cta-box::before {
-  content: '';
-  position: absolute;
-  top: -60px; right: -60px;
-  width: 240px; height: 240px;
-  background: rgba(255,255,255,0.08);
-  border-radius: 50%;
+  content: ''; position: absolute; top:-60px; right:-60px;
+  width:240px; height:240px; background:rgba(255,255,255,0.08); border-radius:50%;
 }
-.cta-box h2 {
-  font-family: 'Baloo 2', cursive;
-  font-size: 32px; font-weight: 800;
-  color: #fff;
-  margin-bottom: 12px;
-  position: relative; z-index: 1;
-}
-.cta-box p {
-  font-size: 16px;
-  color: rgba(255,255,255,0.85);
-  margin-bottom: 28px;
-  line-height: 1.7;
-  position: relative; z-index: 1;
-}
+.cta-box h2 { font-family:'Baloo 2',cursive; font-size:30px; font-weight:800; color:#fff; margin-bottom:12px; position:relative; z-index:1; }
+.cta-box p { font-size:15px; color:rgba(255,255,255,0.85); margin-bottom:28px; line-height:1.7; position:relative; z-index:1; }
+.cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
 .cta-btn {
   display: inline-flex; align-items: center; gap: 8px;
-  background: #fff;
-  color: #6C3FC5;
-  font-size: 15px; font-weight: 900;
-  padding: 14px 32px; border-radius: 16px;
-  cursor: pointer;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-  transition: transform 0.2s;
-  position: relative; z-index: 1;
+  padding: 14px 28px; border-radius: 16px; cursor: pointer;
+  font-size: 15px; font-weight: 900; text-decoration: none;
+  transition: transform 0.2s; border: none; font-family: 'Nunito', sans-serif;
 }
 .cta-btn:hover { transform: translateY(-3px); }
-
-/* LANGUAGE CONTENT */
-.lang-mn, .lang-en { transition: opacity 0.3s; }
-.lang-en { display: none; }
+.cta-btn.white { background: #fff; color: #6C3FC5; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+.cta-btn.outline { background: rgba(255,255,255,0.15); color: #fff; border: 2px solid rgba(255,255,255,0.4); }
 
 /* FOOTER */
 .foot {
-  text-align: center;
-  padding: 24px;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  font-size: 13px;
-  color: rgba(255,255,255,0.25);
+  text-align: center; padding: 28px;
+  border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted);
 }
 .foot span { color: #A78BFA; }
+
+/* LANG */
+.lang-en { display: none; }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 34px; }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .whom-grid { grid-template-columns: 1fr; }
+  .mission-box { padding: 28px 24px; }
+  .mission-box p { font-size: 16px; }
+}
 </style>
 </head>
 <body>
 
-<!-- LANGUAGE TOGGLE -->
+<!-- LANG TOGGLE -->
 <div class="lang-toggle">
-  <button class="lang-btn active" onclick="setLang('mn')">🇲🇳 МН</button>
-  <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+  <button class="lang-btn active" onclick="setLang('mn',this)">🇲🇳 МН</button>
+  <button class="lang-btn" onclick="setLang('en',this)">🇬🇧 EN</button>
 </div>
 
-<!-- ═══════════ MONGOLIAN ═══════════ -->
+<!-- ══ MONGOLIAN ══ -->
 <div class="lang-mn">
 
+  <!-- HERO -->
   <div class="hero">
     <div class="hero-logo">🌟</div>
     <div class="hero-tag">Хүүхдийн хөгжлийн платформ</div>
@@ -340,8 +317,62 @@ body {
     <p class="hero-lead">
       Хүүхэд бүр <strong>өөрийн гэсэн ертөнцтэй</strong> — өөрийн гэсэн мөрөөдөл, давуу тал, сэтгэлийн гүнтэй. Бид тэр ертөнцийг <strong>нээхэд нь тусалдаг.</strong>
     </p>
+
+    <!-- ENROLL BUTTONS -->
+    <div class="enroll-section">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd2dDUwc210Gv0pXIZXDUI8FoOg3O1p0AMRfofd_rlu-WqKAA/viewform?usp=sharing" target="_blank" class="enroll-btn primary">
+        <div class="btn-icon">📋</div>
+        <div class="btn-text">
+          <div class="btn-title">Элсэлтийн маягт бөглөх</div>
+          <div class="btn-sub">Google Form → Нэр, нас, холбоо барих мэдээлэл</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+      <a href="https://www.facebook.com/messages/t/61557472490363" target="_blank" class="enroll-btn messenger">
+        <div class="btn-icon">💬</div>
+        <div class="btn-text">
+          <div class="btn-title">Messenger-ээр холбогдох</div>
+          <div class="btn-sub">Асуулт байвал шууд бидэнтэй чат хий</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+    </div>
+
+    <!-- STEPS -->
+    <div class="steps-section">
+      <div class="steps-title">📍 Элсэлтийн алхамууд</div>
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Маягт бөглөх</h4>
+          <p>Хүүхдийн мэдээллийг Google Form-д оруулна</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Бид холбогдоно</h4>
+          <p>24 цагийн дотор Messenger-ээр холбогдоно</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Төлбөр хийх</h4>
+          <p>QPay-аар төлбөр хийнэ — баталгаажуулна</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h4>Хичээл эхэлнэ! 🎉</h4>
+          <p>Баруун 4 зам, Жэм палас, 7 давхар</p>
+        </div>
+      </div>
+    </div>
   </div>
 
+  <!-- MISSION -->
   <div class="mission">
     <div class="mission-box">
       <div class="m-tag">Манай зорилго</div>
@@ -351,6 +382,7 @@ body {
     </div>
   </div>
 
+  <!-- VALUES -->
   <div class="values">
     <h2>Бидний итгэл үнэмшил</h2>
     <div class="values-grid">
@@ -372,7 +404,7 @@ body {
       <div class="value-card v4">
         <div class="value-icon">🧘</div>
         <div class="value-title">Дотоод тайван</div>
-        <div class="value-desc">Бясалгал, амьсгалын дасгал, чимээгүй байдал — эдгээр нь хүүхдийн хамгийн хүчтэй зэвсэг.</div>
+        <div class="value-desc">Бясалгал, амьсгалын дасгал — эдгээр нь хүүхдийн хамгийн хүчтэй зэвсэг.</div>
       </div>
       <div class="value-card v5">
         <div class="value-icon">🤝</div>
@@ -387,6 +419,46 @@ body {
     </div>
   </div>
 
+  <!-- COURSES -->
+  <div class="courses">
+    <h2>Хичээлийн хөтөлбөрүүд</h2>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-icon" style="background:rgba(167,139,250,0.15)">🪞</div>
+        <div class="course-info">
+          <h3>Би хэн бэ?</h3>
+          <p>Өөрийгөө ойлгох, хайрлах, өөрийнхөөрөө байх аялал</p>
+          <div class="course-lessons" style="background:rgba(167,139,250,0.1);color:#A78BFA">📖 10 хичээл</div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon" style="background:rgba(6,214,160,0.15)">🧠</div>
+        <div class="course-info">
+          <h3>Сэтгэлийн Боловсрол</h3>
+          <p>EQ хөгжүүлэх — мэдрэх, ойлгох, удирдах</p>
+          <div class="course-lessons" style="background:rgba(6,214,160,0.1);color:#06D6A0">📖 10 хичээл</div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon" style="background:rgba(255,107,53,0.15)">💪</div>
+        <div class="course-info">
+          <h3>Сахилга бат & Тэвчээр</h3>
+          <p>Тархиа сургах, зорилгодоо хүрэх, өөрийгөө ялах</p>
+          <div class="course-lessons" style="background:rgba(255,107,53,0.1);color:#FF6B35">📖 10 хичээл</div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon" style="background:rgba(76,201,240,0.15)">🎯</div>
+        <div class="course-info">
+          <h3>Төвлөрөл & Анхаарал</h3>
+          <p>Flow state олох, гүнзгий суралцах чадвар</p>
+          <div class="course-lessons" style="background:rgba(76,201,240,0.1);color:#4CC9F0">📖 10 хичээл</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOR WHOM -->
   <div class="forwhom">
     <h2>Хэнд зориулсан бэ?</h2>
     <div class="whom-grid">
@@ -408,7 +480,7 @@ body {
         <div class="whom-icon" style="background:rgba(6,214,160,0.15)">🏫</div>
         <div class="whom-info">
           <h3>Сургууль, багш нар</h3>
-          <p>Сурагчдын сэтгэлийн боловсролыг хөгжүүлэх хөтөлбөр хайж буй боловсролын байгуулагуудад.</p>
+          <p>Сурагчдын сэтгэлийн боловсролыг хөгжүүлэх хөтөлбөр хайж буй байгуулагуудад.</p>
         </div>
       </div>
       <div class="whom-card">
@@ -421,43 +493,25 @@ body {
     </div>
   </div>
 
-  <div class="offer">
-    <h2>Бид юу санал болгодог вэ?</h2>
-    <div class="offer-list">
-      <div class="offer-item">
-        <div class="offer-dot" style="background:#A78BFA"></div>
-        <p><strong>📚 "Би хэн бэ?" цуврал</strong> — Өөрийгөө ойлгох, хайрлах, өөрийнхөөрөө байх 10 хичээлийн гүн аялал</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-dot" style="background:#06D6A0"></div>
-        <p><strong>🧠 Сэтгэлийн Боловсрол</strong> — EQ хөгжүүлэх, мэдрэмж удирдах, empathy тогтоох 10 хичээлийн цуврал</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-dot" style="background:#4CC9F0"></div>
-        <p><strong>🧘 Өдөр тутмын бясалгал</strong> — Амьсгалын дасгал, дотоод тайвшрал, стресс бурдуулах техникүүд</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-dot" style="background:#FFD166"></div>
-        <p><strong>📔 Сэтгэлийн дэвтэр</strong> — Өдөр бүр өөрийн мэдрэмж, бодол, өсөлтөө тэмдэглэх хувийн зай</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-dot" style="background:#FF6B6B"></div>
-        <p><strong>⭐ XP & Шагналын систем</strong> — Хүүхэд тоглоом шиг суралцаж, урам зоригоо хадгалдаг тогтолцоо</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="cta">
+  <!-- CTA BOTTOM -->
+  <div class="cta-bottom">
     <div class="cta-box">
       <h2>Өөрийгөө нээх аялал эхэлж байна 🌟</h2>
       <p>Таны хүүхэд өөрийгөө таниж, хайрлаж,<br>чинхүү өөрийнхөөрөө явах аяллыг өнөөдөр эхлүүлцгээе.</p>
-      <div class="cta-btn">✨ Элсэлт авах</div>
+      <div class="cta-btns">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd2dDUwc210Gv0pXIZXDUI8FoOg3O1p0AMRfofd_rlu-WqKAA/viewform?usp=sharing" target="_blank" class="cta-btn white">
+          📋 Элсэлтийн маягт
+        </a>
+        <a href="https://www.facebook.com/messages/t/61557472490363" target="_blank" class="cta-btn outline">
+          💬 Messenger
+        </a>
+      </div>
     </div>
   </div>
 
 </div>
 
-<!-- ═══════════ ENGLISH ═══════════ -->
+<!-- ══ ENGLISH ══ -->
 <div class="lang-en" style="display:none">
 
   <div class="hero">
@@ -470,118 +524,62 @@ body {
     <p class="hero-lead">
       Every child carries <strong>their own universe</strong> — their own dreams, strengths, and emotional depth. We exist to <strong>help them discover it.</strong>
     </p>
+
+    <div class="enroll-section">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd2dDUwc210Gv0pXIZXDUI8FoOg3O1p0AMRfofd_rlu-WqKAA/viewform?usp=sharing" target="_blank" class="enroll-btn primary">
+        <div class="btn-icon">📋</div>
+        <div class="btn-text">
+          <div class="btn-title">Fill Enrollment Form</div>
+          <div class="btn-sub">Google Form → Name, age, contact info</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+      <a href="https://www.facebook.com/messages/t/61557472490363" target="_blank" class="enroll-btn messenger">
+        <div class="btn-icon">💬</div>
+        <div class="btn-text">
+          <div class="btn-title">Message Us on Messenger</div>
+          <div class="btn-sub">Have questions? Chat with us directly</div>
+        </div>
+        <div class="btn-arrow">→</div>
+      </a>
+    </div>
+
+    <div class="steps-section">
+      <div class="steps-title">📍 Enrollment Steps</div>
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-text"><h4>Fill the Form</h4><p>Enter your child's information in Google Form</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-text"><h4>We'll Contact You</h4><p>We'll reach out via Messenger within 24 hours</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-text"><h4>Make Payment</h4><p>Pay via QPay — we'll confirm enrollment</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-text"><h4>Classes Begin! 🎉</h4><p>Baruun 4 zam, Jem Palace, 7th floor</p></div>
+      </div>
+    </div>
   </div>
 
   <div class="mission">
     <div class="mission-box">
       <div class="m-tag">Our Mission</div>
-      <p>
-        We create a <strong>unique space</strong> where children aged <strong>10–13</strong> develop the ability to know themselves, love themselves, and <em>authentically be themselves</em> — through the integration of emotional intelligence, mindfulness, and English language learning. Because we believe — a child who knows themselves <em>has the power to change the world.</em>
-      </p>
+      <p>We create a <strong>unique space</strong> where children aged <strong>10–13</strong> develop the ability to know themselves, love themselves, and <em>authentically be themselves</em> — through emotional intelligence, mindfulness, and English language learning.</p>
     </div>
   </div>
 
-  <div class="values">
-    <h2>What We Believe In</h2>
-    <div class="values-grid">
-      <div class="value-card v1">
-        <div class="value-icon">🪞</div>
-        <div class="value-title">Self-Awareness</div>
-        <div class="value-desc">Every child deserves to understand their own strengths, values, and emotions deeply.</div>
-      </div>
-      <div class="value-card v2">
-        <div class="value-icon">💛</div>
-        <div class="value-title">Self-Love</div>
-        <div class="value-desc">Even with mistakes and imperfections — accepting and loving oneself is the most important foundation.</div>
-      </div>
-      <div class="value-card v3">
-        <div class="value-icon">🌱</div>
-        <div class="value-title">Growth Mindset</div>
-        <div class="value-desc">Mistakes are lessons. Challenges are opportunities. Every day is a chance to be better than yesterday.</div>
-      </div>
-      <div class="value-card v4">
-        <div class="value-icon">🧘</div>
-        <div class="value-title">Inner Peace</div>
-        <div class="value-desc">Meditation, breathwork, and stillness — these are the most powerful tools a child can carry.</div>
-      </div>
-      <div class="value-card v5">
-        <div class="value-icon">🤝</div>
-        <div class="value-title">Genuine Connection</div>
-        <div class="value-desc">A child who knows themselves can understand others more deeply and build truly meaningful relationships.</div>
-      </div>
-      <div class="value-card v6">
-        <div class="value-icon">🦋</div>
-        <div class="value-title">Authentic Living</div>
-        <div class="value-desc">Not for others' eyes — but trusting the voice of their own heart. That is true freedom.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="forwhom">
-    <h2>Who Is This For?</h2>
-    <div class="whom-grid">
-      <div class="whom-card">
-        <div class="whom-icon" style="background:rgba(167,139,250,0.15)">🧒</div>
-        <div class="whom-info">
-          <h3>Children Ages 10–13</h3>
-          <p>For kids who want to understand themselves, navigate their emotions, and grow with confidence and clarity.</p>
-        </div>
-      </div>
-      <div class="whom-card">
-        <div class="whom-icon" style="background:rgba(255,209,102,0.15)">👨‍👩‍👧</div>
-        <div class="whom-info">
-          <h3>Parents & Families</h3>
-          <p>For families who want to nurture their child's emotional wellbeing and help them develop unshakeable self-belief.</p>
-        </div>
-      </div>
-      <div class="whom-card">
-        <div class="whom-icon" style="background:rgba(6,214,160,0.15)">🏫</div>
-        <div class="whom-info">
-          <h3>Schools & Teachers</h3>
-          <p>For educational institutions seeking structured social-emotional learning programs for their students.</p>
-        </div>
-      </div>
-      <div class="whom-card">
-        <div class="whom-icon" style="background:rgba(76,201,240,0.15)">🌍</div>
-        <div class="whom-info">
-          <h3>Future Changemakers</h3>
-          <p>For everyone who believes that a child who truly knows themselves has the power to change the world.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="offer">
-    <h2>What We Offer</h2>
-    <div class="offer-list">
-      <div class="offer-item">
-        <div class="offer-dot" style="background:#A78BFA"></div>
-        <p><strong>📚 "Who Am I?" Series</strong> — A deep 10-lesson journey into self-discovery, self-love, and authentic living</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-dot" style="background:#06D6A0"></div>
-        <p><strong>🧠 Emotional Intelligence</strong> — 10 lessons on developing EQ, managing emotions, and building empathy</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-dot" style="background:#4CC9F0"></div>
-        <p><strong>🧘 Daily Mindfulness</strong> — Breathing exercises, inner calm techniques, and stress regulation tools</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-dot" style="background:#FFD166"></div>
-        <p><strong>📔 Emotional Journal</strong> — A private space for children to record their daily feelings, thoughts, and growth</p>
-      </div>
-      <div class="offer-item">
-        <div class="offer-dot" style="background:#FF6B6B"></div>
-        <p><strong>⭐ XP & Achievement System</strong> — Gamified learning that keeps children engaged and motivated throughout their journey</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="cta">
+  <div class="cta-bottom">
     <div class="cta-box">
       <h2>The Journey of Self-Discovery Begins 🌟</h2>
       <p>Let your child begin their journey to knowing themselves,<br>loving themselves, and living authentically — starting today.</p>
-      <div class="cta-btn">✨ Enroll Now</div>
+      <div class="cta-btns">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd2dDUwc210Gv0pXIZXDUI8FoOg3O1p0AMRfofd_rlu-WqKAA/viewform?usp=sharing" target="_blank" class="cta-btn white">📋 Enrollment Form</a>
+        <a href="https://www.facebook.com/messages/t/61557472490363" target="_blank" class="cta-btn outline">💬 Messenger</a>
+      </div>
     </div>
   </div>
 
@@ -592,17 +590,12 @@ body {
 </div>
 
 <script>
-function setLang(lang) {
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
-  if (lang === 'mn') {
-    document.querySelector('.lang-mn').style.display = 'block';
-    document.querySelector('.lang-en').style.display = 'none';
-  } else {
-    document.querySelector('.lang-mn').style.display = 'none';
-    document.querySelector('.lang-en').style.display = 'block';
-  }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function setLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelector('.lang-mn').style.display = lang==='mn' ? 'block' : 'none';
+  document.querySelector('.lang-en').style.display = lang==='en' ? 'block' : 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
 </body>
